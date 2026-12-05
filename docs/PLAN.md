@@ -68,7 +68,7 @@ Unchanged: [README.md](../README.md), [docs/IPC.md](IPC.md).
       them; notred-tui drops `model/` and `serde_json`. Done when the wire golden and the
       notred-tui sessions are identical.
 - [x] 1.4 `notred-tui-ui`: tokens, atoms, molecules; notred-tui draws with them.
-- [ ] 1.5 notred-tui: the loop with its ports, `screens/history` as state + view model +
+- [x] 1.5 notred-tui: the loop with its ports, `screens/history` as state + view model +
       view, `widgets/`. Done when the notred-tui sessions are identical.
 - [ ] 1.6 The template's scripts and the `crates` gate in CI; AGENTS.md's commands; §0's
       Migration pending emptied.
@@ -89,3 +89,10 @@ Unchanged: [README.md](../README.md), [docs/IPC.md](IPC.md).
   and the `subscribe` child varies, before as after).
 - 1.4: notred-tui's drawing uses the roles, atoms, the panel and the list; the 39 sessions
   are identical, every frame and every `notredctl` call.
+- 1.5: notred-tui's loop takes the terminal's input (its own `Key`), the subscription's
+  news, the terminal and a `History` port (`notredctl` in the binary, a fake in memory in
+  the tests); the screen is given the port for the keys that need it, so its calls and
+  messages come in the same order. The 39 sessions, now through the screen, the real
+  `notredctl` bridge and the view, are identical to the ones before 1.3; so are the
+  startup failures. Tests: 37, each layer on its own; 40 runs, 20 in parallel, without a
+  failure. Before it, a0aa6c9 fixed quitting being cancelled by the subscription's end.

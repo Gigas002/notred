@@ -4,8 +4,12 @@ mod app;
 mod cli;
 mod config;
 mod logger;
+mod screens;
 mod settings;
+#[cfg(test)]
+mod testing;
 mod ui;
+mod widgets;
 
 use std::io;
 use std::process::ExitCode;

@@ -91,3 +91,13 @@ dependency and `--ctl`: a change for users); the rows kept as a copy with a free
 the terminal's own colors; notred-tui has no theme setting, and gains none. **Why**: the
 look moves without changing (ARCHITECTURE.md §4.1); a theme would be a feature.
 **Alternatives**: a palette struct with configurable colors (nothing reads one).
+
+### notred-tui: the screen is given the History port
+
+**Decision**: the history screen's key and news handlers take the `History` port
+(`notredctl`'s list, remove and activate) as an argument; the loop owns it and passes it
+in. **Why**: the calls are synchronous, and a removal reads the rows again before saying
+so: handing the port in keeps every call and message in today's order, and the tests
+pass a fake in memory (ARCHITECTURE.md §7.7). **Alternatives**: the screen returns a
+request for the loop to send, as tray-tui's does (worth it where the calls are async;
+here it would split each key in two).
