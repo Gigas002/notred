@@ -1,3 +1,5 @@
+//! notredctl: the control client of notred, over its socket; JSON on stdout.
+
 mod app;
 mod cli;
 mod error;
@@ -16,7 +18,11 @@ async fn main() -> ExitCode {
     logger::init();
 
     let cli = Cli::parse();
-    let settings = match resolve(cli.socket, cli.command) {
+    let settings = match resolve(
+        cli.socket,
+        std::env::var_os("XDG_RUNTIME_DIR").map(std::path::PathBuf::from),
+        cli.command,
+    ) {
         Ok(s) => s,
         Err(err) => {
             tracing::error!(%err, "notredctl failed");

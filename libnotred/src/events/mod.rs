@@ -5,11 +5,17 @@ use crate::wire::Urgency;
 /// Merged event hooks for a notification context.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct EventsHooks {
+    /// Run when an action is invoked.
     pub on_action: Option<HookArgv>,
+    /// Run on a left click.
     pub on_button_left: Option<HookArgv>,
+    /// Run on a middle click.
     pub on_button_middle: Option<HookArgv>,
+    /// Run on a right click.
     pub on_button_right: Option<HookArgv>,
+    /// Run on a touch.
     pub on_touch: Option<HookArgv>,
+    /// Run when a notification arrives.
     pub on_notify: Option<HookArgv>,
 }
 
@@ -19,13 +25,18 @@ pub type HookArgv = Vec<String>;
 /// Subscriber-reported pointer gesture (`notredctl input`).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum EventKind {
+    /// `button_left`.
     ButtonLeft,
+    /// `button_middle`.
     ButtonMiddle,
+    /// `button_right`.
     ButtonRight,
+    /// `touch`.
     Touch,
 }
 
 impl EventKind {
+    /// The gesture named `s` (`button_left`, `button_middle`, `button_right`, `touch`).
     pub fn parse(s: &str) -> Option<Self> {
         match s {
             "button_left" => Some(Self::ButtonLeft),
@@ -36,6 +47,7 @@ impl EventKind {
         }
     }
 
+    /// Its name on the wire.
     pub const fn as_str(self) -> &'static str {
         match self {
             Self::ButtonLeft => "button_left",
@@ -45,6 +57,7 @@ impl EventKind {
         }
     }
 
+    /// The hook `hooks` sets for this gesture.
     pub fn hook<'a>(&self, hooks: &'a EventsHooks) -> Option<&'a HookArgv> {
         match self {
             Self::ButtonLeft => hooks.on_button_left.as_ref(),
@@ -58,30 +71,46 @@ impl EventKind {
 /// Override fragment metadata (`[override]` table in a fragment file).
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum OverrideKind {
-    App { name: String },
-    Urgency { level: Urgency },
+    /// For one app, by name.
+    App {
+        /// The app's name.
+        name: String,
+    },
+    /// For one urgency.
+    Urgency {
+        /// The urgency.
+        level: Urgency,
+    },
 }
 
 /// One loaded behavior override fragment (may nest urgency sub-fragments).
 #[derive(Debug, Clone)]
 pub struct LoadedEventOverride {
+    /// What it applies to.
     pub kind: OverrideKind,
+    /// The hooks it sets.
     pub hooks: EventsHooks,
+    /// Urgency fragments inside an app's fragment.
     pub nested: Vec<LoadedEventOverride>,
 }
 
 /// Runtime event policy: global hooks + override tree.
 #[derive(Debug, Clone)]
 pub struct EventsPolicy {
+    /// The `[events]` hooks.
     pub base: EventsHooks,
+    /// The fragments, as loaded.
     pub overrides: Vec<LoadedEventOverride>,
 }
 
 /// Applicable override layers for one notification, lowest → highest precedence.
 #[derive(Debug, Clone, Copy)]
 pub struct OverrideLayers<'a> {
+    /// The urgency fragment for every app.
     pub base_urgency: Option<&'a LoadedEventOverride>,
+    /// The app's fragment.
     pub app: Option<&'a LoadedEventOverride>,
+    /// The urgency fragment inside the app's.
     pub app_urgency: Option<&'a LoadedEventOverride>,
 }
 
@@ -98,6 +127,7 @@ impl EventsHooks {
 }
 
 impl EventsPolicy {
+    /// The fragments that apply to a notification from `app_id` at `urgency`.
     pub fn resolve_layers<'a>(&'a self, app_id: &str, urgency: Urgency) -> OverrideLayers<'a> {
         let base_urgency = self
             .overrides

@@ -1,19 +1,25 @@
+use std::path::{Path, PathBuf};
+
 use super::resolve;
 use crate::cli::Command;
 
 #[test]
 fn resolve_default_socket_under_runtime_dir() {
-    // SAFETY: single-threaded test; no concurrent env access.
-    unsafe { std::env::set_var("XDG_RUNTIME_DIR", "/tmp") };
-    let settings = resolve(None, Command::Ping).unwrap();
-    assert_eq!(
-        settings.socket_path,
-        std::path::Path::new("/tmp/notred.sock")
-    );
+    let settings = resolve(None, Some(PathBuf::from("/tmp")), Command::Ping).unwrap();
+    assert_eq!(settings.socket_path, Path::new("/tmp/notred.sock"));
 }
 
 #[test]
 fn resolve_honors_socket_override() {
-    let settings = resolve(Some("/run/notred.sock".into()), Command::Ping).unwrap();
+    let settings = resolve(Some("/run/notred.sock".into()), None, Command::Ping).unwrap();
     assert_eq!(settings.socket_path.to_str().unwrap(), "/run/notred.sock");
+}
+
+#[test]
+fn no_socket_and_no_runtime_dir_is_unreachable() {
+    let err = resolve(None, None, Command::Ping).unwrap_err();
+    assert_eq!(
+        err.to_string(),
+        crate::error::CtlError::DaemonUnreachable("XDG_RUNTIME_DIR not set".into()).to_string()
+    );
 }

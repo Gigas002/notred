@@ -11,14 +11,18 @@ use crate::host::state::HostState;
 use crate::model::{CloseReason, Notification};
 use crate::wire::{IconRef, Urgency};
 
+/// The bus name the daemon owns.
 pub const BUS_NAME: &str = "org.freedesktop.Notifications";
+/// The object path it serves the interface at.
 pub const OBJECT_PATH: &str = "/org/freedesktop/Notifications";
 
+/// The `org.freedesktop.Notifications` interface, over the host's state.
 pub struct Notifications {
     state: Arc<HostState>,
 }
 
 impl Notifications {
+    /// The interface over `state`.
     pub fn new(state: Arc<HostState>) -> Self {
         Self { state }
     }

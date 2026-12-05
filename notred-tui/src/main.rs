@@ -1,3 +1,5 @@
+//! notred-tui: a terminal manager of notred's history, through `notredctl`.
+
 mod app;
 mod cli;
 mod config;

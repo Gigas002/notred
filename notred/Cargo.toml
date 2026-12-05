@@ -31,3 +31,6 @@ history = ["libnotred/history"]
 # Live tests: a private session bus to send Notify on, and temp dirs.
 tempfile = "3"
 zbus = { workspace = true }
+
+[lints]
+workspace = true

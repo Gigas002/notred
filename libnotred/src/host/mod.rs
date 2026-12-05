@@ -21,8 +21,11 @@ pub mod state;
 /// Configuration passed from the `notred` binary into the host.
 #[derive(Clone)]
 pub struct HostConfig {
+    /// The IPC socket to serve.
     pub socket_path: PathBuf,
+    /// The policy at start.
     pub runtime: RuntimeConfig,
+    /// The history database.
     #[cfg(feature = "history")]
     pub history_path: PathBuf,
     /// Reload runtime policy from disk (returns updated [`RuntimeConfig`]).
@@ -32,12 +35,15 @@ pub struct HostConfig {
 /// Errors from the host runtime.
 #[derive(Debug, thiserror::Error)]
 pub enum HostError {
+    /// The IPC server.
     #[error(transparent)]
     Ipc(#[from] IpcError),
 
+    /// The session bus.
     #[error("D-Bus error: {0}")]
     Dbus(String),
 
+    /// The file system.
     #[error(transparent)]
     Io(#[from] std::io::Error),
 }
@@ -60,6 +66,7 @@ pub struct NotredHost {
 }
 
 impl NotredHost {
+    /// A host for `config`; [`NotredHost::run`] starts it.
     pub fn new(config: HostConfig) -> Self {
         Self { config }
     }

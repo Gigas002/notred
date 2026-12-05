@@ -28,3 +28,6 @@ history = ["libnotred/history"]
 # tests/cli.rs runs notredctl against an in-process IPC server.
 libnotred = { path = "../libnotred", default-features = false, features = ["server"] }
 tempfile = "3"
+
+[lints]
+workspace = true

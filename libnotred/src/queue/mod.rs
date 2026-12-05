@@ -11,7 +11,9 @@ const CHANNEL_CAP: usize = 64;
 /// Broadcast payload for specific close events (drives D-Bus signals).
 #[derive(Debug, Clone, Copy)]
 pub struct ClosedEvent {
+    /// The notification.
     pub id: u32,
+    /// Why it closed.
     pub reason: CloseReason,
 }
 
@@ -43,6 +45,7 @@ impl Default for Queue {
 }
 
 impl Queue {
+    /// An empty queue, not paused, without a cap.
     pub fn new() -> Self {
         let (change_tx, _) = broadcast::channel(CHANNEL_CAP);
         let (close_tx, _) = broadcast::channel(CHANNEL_CAP);
@@ -65,6 +68,7 @@ impl Queue {
         self.enforce_max_visible().await;
     }
 
+    /// The cap on active notifications (`0`: none).
     pub async fn max_visible(&self) -> u32 {
         *self.max_visible.read().await
     }
@@ -224,6 +228,7 @@ impl Queue {
         self.inner.read().await.items.len()
     }
 
+    /// Whether no notification is active.
     pub async fn is_empty(&self) -> bool {
         self.inner.read().await.items.is_empty()
     }

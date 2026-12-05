@@ -9,12 +9,18 @@ use crate::ipc::IpcError;
 use crate::ipc::codec;
 use crate::wire::{Cmd, OkPayload, Request, Response};
 
+/// A connection to the daemon: one request at a time, each answered before the next.
 pub struct Client {
     reader: BufReader<tokio::net::unix::OwnedReadHalf>,
     write: tokio::net::unix::OwnedWriteHalf,
 }
 
 impl Client {
+    /// Connects to the daemon at `socket_path`.
+    ///
+    /// # Errors
+    ///
+    /// [`IpcError::Io`] when nothing listens there.
     pub async fn connect(socket_path: &Path) -> Result<Self, IpcError> {
         let stream = UnixStream::connect(socket_path).await?;
         let (read, write) = stream.into_split();
@@ -24,6 +30,11 @@ impl Client {
         })
     }
 
+    /// Asks whether the daemon answers.
+    ///
+    /// # Errors
+    ///
+    /// The daemon's refusal, a bad line or the socket ([`IpcError`]).
     pub async fn ping(&mut self) -> Result<(), IpcError> {
         codec::write_request(&mut self.write, &Request::new(Cmd::Ping)).await?;
         match codec::read_response(&mut self.reader).await? {
@@ -33,6 +44,11 @@ impl Client {
         }
     }
 
+    /// The active notifications.
+    ///
+    /// # Errors
+    ///
+    /// The daemon's refusal, a bad line or the socket ([`IpcError`]).
     pub async fn list(&mut self) -> Result<Vec<crate::wire::MinimalNotification>, IpcError> {
         codec::write_request(&mut self.write, &Request::new(Cmd::List)).await?;
         match codec::read_response(&mut self.reader).await? {

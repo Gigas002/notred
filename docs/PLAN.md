@@ -63,7 +63,7 @@ Unchanged: [README.md](../README.md), [docs/IPC.md](IPC.md).
 ### 1. The layered architecture
 
 - [x] 1.1 Dependencies updated, dependabot grouped (2c05491).
-- [ ] 1.2 Workspace lints; public items documented; module folders; crate READMEs.
+- [x] 1.2 Workspace lints; public items documented; module folders; crate READMEs.
 - [ ] 1.3 `notred-app`: the socket client and the `notredctl` bridge; the binaries use
       them; notred-tui drops `model/` and `serde_json`. Done when the wire golden and the
       notred-tui sessions are identical.
@@ -76,3 +76,6 @@ Unchanged: [README.md](../README.md), [docs/IPC.md](IPC.md).
 ## Progress
 
 - 1.1 2c05491: nothing to update; dependabot grouped.
+- 1.2: lints in the workspace; libnotred's public items documented (192); notredctl's
+  `error`, notred's `config/{events,overrides}` and its tests in `main.rs` moved to module
+  folders and `tests.rs` (notred-tui's `ui/` and `app/run.rs` go in 1.5); crate READMEs.

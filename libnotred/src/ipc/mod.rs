@@ -1,8 +1,11 @@
 //! Unix-socket NDJSON IPC (`docs/IPC.md`).
 
 pub mod client;
+/// One JSON line per message.
 pub mod codec;
+/// The IPC errors.
 pub mod error;
+/// The daemon's socket server.
 #[cfg(feature = "server")]
 pub mod server;
 
