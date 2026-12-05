@@ -1,6 +1,6 @@
 use std::path::Path;
 
-use libnotred::ipc::Client;
+use notred_app::client::Client;
 
 use crate::error::NotredBinError;
 

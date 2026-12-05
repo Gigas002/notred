@@ -1,0 +1,103 @@
+# Decisions
+
+Why notred is the way it is. One entry per decision: dependencies above all
+(ARCHITECTURE.md §10.2), but also layouts, formats and trade-offs a newcomer would
+question. Newest last. When a decision is reversed, add a new entry and point the old one
+to it; don't delete history.
+
+Format:
+
+```markdown
+## <YYYY-MM-DD> <short title>
+
+**Decision**: <what>. **Why**: <the reason, the constraint>. **Alternatives**: <what else
+was considered, and why not>. **Cost**: <weight, binary size, lock-in>, if any.
+```
+
+---
+
+## 2026-12-05 The target architecture, from the rust template
+
+### Layers and crate rules
+
+**Decision** (the user, through the QA selector): notred follows the rust template's
+layers (ARCHITECTURE.md §1.1): the frontends share their use cases through `notred-app`,
+over `libnotred`, because several frontends would otherwise each carry a copy; the look is
+the design system `notred-tui-ui`. The crate rules are [CRATES.md](CRATES.md), checked by
+the template's `scripts/check_crates.py`; the crates stay at the repository root and keep
+their names. **Why**: the frontends only read input and draw, so behaviour is the same
+everywhere and tested without a UI; the compiler enforces the boundaries.
+**Alternatives**: moving every crate into `crates/` (path churn for CI and packaging), a
+use-case crate in every repository (busywork for one frontend). **Cost**: the refactor in
+ARCHITECTURE.md §0.
+
+### UI: design system, screens as state + view model + view
+
+**Decision** (the user): the UI's look lives in its own design system crate (tokens, atoms,
+molecules; plain values, no domain), and each screen is state, a pure view model and a pure
+view; widgets are props and render (ARCHITECTURE.md §4.1). **Why**: what a screen says is
+tested without a terminal, its layout from a view model built by hand; the look is set in
+one place. **Alternatives**: a design-system module inside the frontend (nothing stops
+domain types leaking in), draw functions reading state directly (every test through the
+screen).
+
+### Fakes at ports, no mock library
+
+**Decision**: what tests can't use for real (time, input, a terminal, a service) sits behind
+a port with a hand-written fake (ARCHITECTURE.md §7.7). **Why**: mocks pin how code works
+inside and break on every refactor; fakes are asserted on results.
+
+### Questions through the QA selector, up front
+
+**Decision** (the user): agents ask every open question before a job, in the question
+selector, each option with its pros and cons, the recommended one first (AGENTS.md rule
+9); a point enters the docs only once agreed there (rule 12). **Why**: the user decides
+what matters once, with the trade-offs in view, instead of finding a guess in the code.
+
+### Dependabot: one grouped pull request
+
+**Decision** (the user): dependabot groups every Cargo update, majors included, into one
+weekly pull request, and every GitHub Actions update into another. **Why**: one pull
+request a week to review, and the lockfile moves as a whole. **Alternatives**: majors in
+pull requests of their own (more pull requests). **Cost**: a major that breaks the build
+holds the whole group until it's fixed in that pull request.
+
+## 2026-12-05 The migration
+
+### Workspace lints
+
+**Decision**: the workspace warns on `missing_docs` and forbids `unsafe_code`. **Why**: one
+place for the lints every crate follows; the gates treat warnings as errors. The one
+`unsafe` block, a test setting `XDG_RUNTIME_DIR`, went: notredctl's resolver takes the
+runtime directory as a value, and `main` reads the environment.
+
+### notred-app: the client and the notredctl bridge
+
+**Decision**: `notred-app` holds the socket client (from `libnotred::ipc::client`), used by
+`notred ping` and notredctl, and notred-tui's `notredctl` bridge (from
+`notred-tui/src/ctl`). notred-tui keeps running `notredctl` instead of opening the socket,
+and reads its rows as libnotred's wire `HistoryRow`; its own copy of the rows goes, and with
+it its `serde_json`. **Why**: README.md makes notredctl the only supported connector, and
+notred-tui its first user, so switching it to the socket would change what users install
+and configure (`--ctl`, `ctl` in `tui.toml`); the copy of the rows is what once made
+notred-tui fail on image-data icons (a945db9), and the wire type has every icon shape
+notredctl prints. **Alternatives**: notred-tui on the socket client (drops the `notredctl`
+dependency and `--ctl`: a change for users); the rows kept as a copy with a free-form icon
+(two definitions of one row).
+
+### notred-tui-ui: roles, not a theme
+
+**Decision**: the design system's tokens are four roles (frame, hint, selected, heading) in
+the terminal's own colors; notred-tui has no theme setting, and gains none. **Why**: the
+look moves without changing (ARCHITECTURE.md §4.1); a theme would be a feature.
+**Alternatives**: a palette struct with configurable colors (nothing reads one).
+
+### notred-tui: the screen is given the History port
+
+**Decision**: the history screen's key and news handlers take the `History` port
+(`notredctl`'s list, remove and activate) as an argument; the loop owns it and passes it
+in. **Why**: the calls are synchronous, and a removal reads the rows again before saying
+so: handing the port in keeps every call and message in today's order, and the tests
+pass a fake in memory (ARCHITECTURE.md §7.7). **Alternatives**: the screen returns a
+request for the loop to send, as tray-tui's does (worth it where the calls are async;
+here it would split each key in two).

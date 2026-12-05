@@ -658,6 +658,7 @@ version = "0.2.0"
 dependencies = [
  "clap",
  "libnotred",
+ "notred-app",
  "serde",
  "serde_ignored",
  "serde_json",
@@ -671,13 +672,27 @@ dependencies = [
 ]
 
 [[package]]
+name = "notred-app"
+version = "0.2.0"
+dependencies = [
+ "libnotred",
+ "serde",
+ "serde_json",
+ "tempfile",
+ "thiserror",
+ "tokio",
+]
+
+[[package]]
 name = "notred-tui"
 version = "0.2.0"
 dependencies = [
  "clap",
+ "libnotred",
+ "notred-app",
+ "notred-tui-ui",
  "ratatui",
  "serde",
- "serde_json",
  "tempfile",
  "thiserror",
  "toml",
@@ -686,11 +701,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "notred-tui-ui"
+version = "0.2.0"
+dependencies = [
+ "ratatui",
+]
+
+[[package]]
 name = "notredctl"
 version = "0.2.0"
 dependencies = [
  "clap",
  "libnotred",
+ "notred-app",
  "serde_json",
  "tempfile",
  "thiserror",

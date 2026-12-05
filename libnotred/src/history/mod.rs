@@ -29,8 +29,11 @@ CREATE INDEX IF NOT EXISTS idx_notifications_state ON notifications(state);
 /// Query filters for [`HistoryStore::list`].
 #[derive(Debug, Clone, Default)]
 pub struct HistoryFilter {
+    /// Only notifications still open.
     pub active_only: bool,
+    /// Only this app's.
     pub app_id: Option<String>,
+    /// Only those received at or after this Unix time (seconds).
     pub since: Option<i64>,
 }
 
@@ -39,14 +42,18 @@ pub struct HistoryStore {
     conn: Mutex<Connection>,
 }
 
+/// Why the history store failed.
 #[derive(Debug, thiserror::Error)]
 pub enum HistoryError {
+    /// The database.
     #[error("database error: {0}")]
     Db(#[from] rusqlite::Error),
 
+    /// A stored icon or action list.
     #[error("serialization error: {0}")]
     Json(#[from] serde_json::Error),
 
+    /// The file system.
     #[error("io error: {0}")]
     Io(#[from] std::io::Error),
 }

@@ -32,6 +32,7 @@ pub struct TimeoutManager {
 }
 
 impl TimeoutManager {
+    /// Timers that close notifications in `queue`.
     pub fn new(queue: Arc<Queue>) -> Self {
         Self {
             queue,
@@ -73,6 +74,7 @@ impl TimeoutManager {
         self.tasks.write().await.insert(id, handle.abort_handle());
     }
 
+    /// Stops `id`'s timer, if any.
     pub async fn cancel(&self, id: u32) {
         if let Some(handle) = self.tasks.write().await.remove(&id) {
             handle.abort();

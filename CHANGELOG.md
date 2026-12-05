@@ -6,6 +6,10 @@ All notable changes to this project are documented in this file.
 
 ### Changed
 
+- The template's scripts (`scripts/gates.sh` with the `crates` gate, `stress.sh`, `coverage.sh`, `measure.py`); CI checks the crate rules; release builds are stripped.
+- notred-tui's internals: one screen as state, view model and view; its loop takes its ports, so it is tested with fakes. Nothing it draws or runs changes.
+- New `notred-tui-ui` crate: notred-tui's look (styles by role, atoms, a titled panel, a list); notred-tui draws the same.
+- libnotred: the socket client moves to the new `notred-app` crate (`notred_app::client::Client`, was `libnotred::ipc::Client`), beside notred-tui's `notredctl` bridge; notred-tui reads its rows as libnotred's wire `HistoryRow`. Nothing the binaries do changes.
 - `rusqlite` 0.41 → 0.43 (bundled SQLite via `libsqlite3-sys` 0.40), for the `history` feature.
 - libnotred: `Notification` and `ActivateEvent` gain a public `resident` field, so struct literals of them must set it.
 - libnotred: `Queue::set_paused` returns the ids it released; `Queue::is_held` and `HostState::set_paused` are new.
@@ -14,6 +18,7 @@ All notable changes to this project are documented in this file.
 
 ### Fixed
 
+- **notred-tui quits on `q` even when the subscription ends at the same moment.** The end of `notredctl subscribe` replaced the pending quit, and the key did nothing.
 - **notred exits cleanly on SIGTERM and Ctrl+C**, removing its socket, instead of being killed and leaving the socket behind.
 - **Clicking a notification that has actions but no `default` action dismisses it.** Chat apps often offer only named actions such as "reply"; a click (`activate` without a key, or a `button_left`/`touch` input) failed with `unknown action key "default"` and the notification stayed. An explicit unknown key is still an error.
 - **A notification closes after one of its actions is invoked**, as the Desktop Notifications spec expects, unless it sets the `resident` hint. It used to stay on screen after a click ran its action.

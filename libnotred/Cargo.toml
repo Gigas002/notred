@@ -28,3 +28,6 @@ rusqlite = { workspace = true, optional = true }
 # Virtual time for timeout tests.
 tokio = { workspace = true, features = ["test-util"] }
 tempfile = "3"
+
+[lints]
+workspace = true

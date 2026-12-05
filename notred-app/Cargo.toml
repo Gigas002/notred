@@ -1,0 +1,21 @@
+[package]
+name = "notred-app"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "What notred's frontends share: the socket client and the notredctl bridge."
+keywords.workspace = true
+
+[dependencies]
+libnotred = { path = "../libnotred", default-features = false, features = ["ipc"] }
+serde = { workspace = true, features = ["derive"] }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+tokio = { workspace = true }
+
+[dev-dependencies]
+tempfile = "3"
+
+[lints]
+workspace = true

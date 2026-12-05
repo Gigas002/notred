@@ -1,11 +1,15 @@
+//! notred-tui: a terminal manager of notred's history, through `notredctl`.
+
 mod app;
 mod cli;
 mod config;
-mod ctl;
 mod logger;
-mod model;
+mod screens;
 mod settings;
+#[cfg(test)]
+mod testing;
 mod ui;
+mod widgets;
 
 use std::io;
 use std::process::ExitCode;

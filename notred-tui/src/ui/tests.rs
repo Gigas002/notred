@@ -1,85 +1,69 @@
-use super::util::truncate;
+use std::sync::mpsc;
 
-#[test]
-fn truncate_short_unchanged() {
-    assert_eq!(truncate("hi", 10), "hi");
+use ratatui::backend::TestBackend;
+
+use super::input::{Input, KeyCode};
+use super::*;
+use crate::testing::{FakeHistory, key, row};
+
+fn terminal() -> Terminal<TestBackend> {
+    Terminal::new(TestBackend::new(60, 16)).unwrap()
 }
 
 #[test]
-fn truncate_long_adds_ellipsis() {
-    assert_eq!(truncate("hello world", 8), "hello w…");
+fn keys_and_news_reach_the_screen_and_q_leaves() {
+    let mut history = FakeHistory::new(vec![row(1, "one", &[]), row(2, "two", &[])]);
+    let mut screen = HistoryScreen::new();
+    let (input_tx, input_rx) = mpsc::channel();
+    let (news_tx, news_rx) = mpsc::channel();
+    news_tx.send(SubscribeEvent::Refresh).unwrap();
+    for input in [
+        Input::Other,
+        Input::Key(key(KeyCode::Down)),
+        Input::Key(key(KeyCode::Char('d'))),
+        Input::Key(key(KeyCode::Char('q'))),
+        Input::Key(key(KeyCode::Up)),
+    ] {
+        input_tx.send(input).unwrap();
+    }
+    let mut terminal = terminal();
+    let ports = Ports {
+        input: input_rx,
+        news: news_rx,
+        terminal: &mut terminal,
+        history: &mut history,
+    };
+    run(&mut screen, ports).unwrap();
+
+    assert!(screen.should_quit());
+    assert_eq!(history.calls, ["list", "remove 2", "list"]);
+    assert_eq!(screen.selected, 0, "the key after q was never read");
 }
 
-mod render {
-    use ratatui::Terminal;
-    use ratatui::backend::TestBackend;
+#[test]
+fn the_loop_ends_with_its_input_and_fails_with_it() {
+    let mut screen = HistoryScreen::new();
+    let (input_tx, input_rx) = mpsc::channel::<Input>();
+    let (_news_tx, news_rx) = mpsc::channel();
+    drop(input_tx);
+    let mut terminal = terminal();
+    let ports = Ports {
+        input: input_rx,
+        news: news_rx,
+        terminal: &mut terminal,
+        history: &mut FakeHistory::default(),
+    };
+    run(&mut screen, ports).unwrap();
 
-    use crate::app::{App, KeyOp};
-    use crate::ctl::Ctl;
-    use crate::model::{HistoryRow, HistoryState, Urgency};
-
-    fn row(id: u32, summary: &str, keys: &[&str]) -> HistoryRow {
-        HistoryRow {
-            id,
-            app_id: "mail".into(),
-            summary: summary.into(),
-            body: "the body text".into(),
-            urgency: Urgency::Critical,
-            timeout_ms: 0,
-            icon: None,
-            has_actions: !keys.is_empty(),
-            action_keys: keys.iter().map(|k| (*k).to_owned()).collect(),
-            received_at: 0,
-            state: HistoryState::Closed,
-        }
-    }
-
-    fn screen(app: &App) -> String {
-        let mut terminal = Terminal::new(TestBackend::new(80, 24)).unwrap();
-        terminal.draw(|f| super::super::draw(f, app)).unwrap();
-        let buffer = terminal.backend().buffer();
-        (0..buffer.area.height)
-            .map(|y| {
-                (0..buffer.area.width)
-                    .map(|x| buffer[(x, y)].symbol())
-                    .collect::<String>()
-                    + "\n"
-            })
-            .collect()
-    }
-
-    #[test]
-    fn the_list_shows_rows_and_the_selected_detail() {
-        let mut app = App::new(Ctl::new("notredctl", None));
-        app.rows = vec![row(7, "Inbox: 3 new", &[]), row(8, "Second", &[])];
-        app.status = "removed 9".into();
-        let text = screen(&app);
-        for needle in [
-            "Inbox: 3 new",
-            "Second",
-            "mail",
-            "the body text",
-            "removed 9",
-        ] {
-            assert!(text.contains(needle), "no {needle:?} in\n{text}");
-        }
-    }
-
-    #[test]
-    fn the_actions_view_lists_the_keys() {
-        let mut app = App::new(Ctl::new("notredctl", None));
-        app.rows = vec![row(7, "Chat", &["reply", "mute"])];
-        app.handle_key(KeyOp::Enter);
-        let text = screen(&app);
-        for needle in ["reply", "mute", "Chat"] {
-            assert!(text.contains(needle), "no {needle:?} in\n{text}");
-        }
-    }
-
-    #[test]
-    fn an_empty_history_renders() {
-        let app = App::new(Ctl::new("notredctl", None));
-        let text = screen(&app);
-        assert!(!text.trim().is_empty());
-    }
+    let (input_tx, input_rx) = mpsc::channel();
+    let (_news_tx, news_rx) = mpsc::channel();
+    input_tx.send(Input::Failed("tty gone".into())).unwrap();
+    let ports = Ports {
+        input: input_rx,
+        news: news_rx,
+        terminal: &mut terminal,
+        history: &mut FakeHistory::default(),
+    };
+    let err = run(&mut screen, ports).unwrap_err();
+    assert_eq!(err.to_string(), "tty gone");
 }

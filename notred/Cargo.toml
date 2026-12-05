@@ -14,6 +14,7 @@ path = "src/main.rs"
 [dependencies]
 clap = { workspace = true }
 libnotred = { path = "../libnotred", default-features = false, features = ["server"] }
+notred-app = { path = "../notred-app" }
 serde = { workspace = true, features = ["derive"] }
 serde_ignored = { workspace = true }
 serde_json = { workspace = true }
@@ -31,3 +32,6 @@ history = ["libnotred/history"]
 # Live tests: a private session bus to send Notify on, and temp dirs.
 tempfile = "3"
 zbus = { workspace = true }
+
+[lints]
+workspace = true

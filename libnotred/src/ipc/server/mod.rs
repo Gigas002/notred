@@ -15,6 +15,7 @@ use crate::ipc::codec;
 use crate::model::CloseReason;
 use crate::wire::{Cmd, ErrorCode, Event, OkPayload, Request, Response};
 
+/// The daemon's socket server: a task per connection.
 pub struct Server {
     socket_path: PathBuf,
     state: Arc<HostState>,
@@ -22,6 +23,7 @@ pub struct Server {
 }
 
 impl Server {
+    /// A server at `socket_path` over `state`; `reload` re-reads the config.
     pub fn new(
         socket_path: impl Into<PathBuf>,
         state: Arc<HostState>,
@@ -34,10 +36,16 @@ impl Server {
         }
     }
 
+    /// Where it listens.
     pub fn socket_path(&self) -> &Path {
         &self.socket_path
     }
 
+    /// Listens until an error.
+    ///
+    /// # Errors
+    ///
+    /// When the socket can't be bound or accepting fails.
     pub async fn run(&self) -> Result<(), IpcError> {
         let _ = std::fs::remove_file(&self.socket_path);
         if let Some(parent) = self.socket_path.parent() {
