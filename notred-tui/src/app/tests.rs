@@ -1,6 +1,6 @@
 use crate::app::{App, KeyOp, View, map_key};
 use libnotred::wire::{HistoryRow, HistoryState, Urgency};
-use notred_app::ctl::Ctl;
+use notred_app::ctl::{Ctl, SubscribeEvent};
 use ratatui::crossterm::event::{KeyCode, KeyEvent, KeyEventKind, KeyModifiers};
 
 fn sample_row(id: u32, actions: bool) -> HistoryRow {
@@ -62,6 +62,18 @@ fn quit_sets_flag() {
         KeyEventKind::Press,
     );
     app.handle_key(map_key(q));
+    assert!(app.should_quit());
+}
+
+/// Regression: quitting was a status text, so a subscription ending in the same tick
+/// overwrote it and `q` did nothing.
+#[test]
+fn the_subscription_ending_does_not_cancel_quitting() {
+    let mut app = App::new(Ctl::new("notredctl", None));
+    app.handle_key(KeyOp::Quit);
+    app.handle_subscribe(SubscribeEvent::Disconnected(
+        "subscribe stream ended".into(),
+    ));
     assert!(app.should_quit());
 }
 

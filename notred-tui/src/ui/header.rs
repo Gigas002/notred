@@ -10,7 +10,7 @@ use crate::app::App;
 pub fn draw(frame: &mut Frame, area: Rect, app: &App) {
     let title = format!(" notred-tui — {} notification(s) ", app.rows.len());
     let block = panel(title).style(style(Role::Frame));
-    let status = if app.status.is_empty() || app.status == "__quit__" {
+    let status = if app.status.is_empty() {
         Line::from(" connected via notredctl ")
     } else {
         Line::from(format!(" {} ", app.status))

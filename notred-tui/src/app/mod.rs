@@ -32,6 +32,7 @@ pub struct App {
     pub selected: usize,
     pub view: View,
     pub status: String,
+    quit: bool,
     ctl: Ctl,
 }
 
@@ -42,6 +43,7 @@ impl App {
             selected: 0,
             view: View::List,
             status: String::new(),
+            quit: false,
             ctl,
         }
     }
@@ -53,9 +55,7 @@ impl App {
                 if self.selected >= self.rows.len() {
                     self.selected = self.rows.len().saturating_sub(1);
                 }
-                if self.status != "__quit__" {
-                    self.status.clear();
-                }
+                self.status.clear();
             }
             Err(CtlError::Command(msg)) => self.status = msg,
             Err(e) => self.status = e.to_string(),
@@ -65,7 +65,10 @@ impl App {
     pub fn handle_key(&mut self, op: KeyOp) {
         match op {
             KeyOp::None => {}
-            KeyOp::Quit => self.status = "__quit__".into(),
+            KeyOp::Quit => {
+                self.status.clear();
+                self.quit = true;
+            }
             KeyOp::Refresh => self.refresh(),
             KeyOp::Up => self.move_up(),
             KeyOp::Down => self.move_down(),
@@ -199,7 +202,7 @@ impl App {
     }
 
     pub fn should_quit(&self) -> bool {
-        self.status == "__quit__"
+        self.quit
     }
 }
 
