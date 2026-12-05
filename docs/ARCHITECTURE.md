@@ -4,31 +4,21 @@ How notred is structured, and what must hold before any change is committed. The
 rules, not suggestions: "must" means a reviewer (or an audit) treats a violation as a
 defect. When a rule doesn't fit, change this document in the same commit and record why in
 [`DECISIONS.md`](DECISIONS.md). The rules come from the rust template; §0 says how they map
-onto this repository, and what doesn't follow them yet.
+onto this repository.
 
 ## 0. This repository
 
-| Crate | Layer | Status | Owns |
-| ----- | ----- | ------ | ---- |
-| `libnotred` | Domain and its IO | exists | Notifications: the model, queue, timeouts, events, the D-Bus service, history, the IPC wire and its Unix-socket server |
-| `notred-app` | Use cases | exists | The socket client notred and notredctl use, and the `notredctl` bridge notred-tui talks through (notredctl stays the only supported connector) |
-| `notred-tui-ui` | Design system | exists | The terminal's look: `tokens/` (the styles by role), `atoms/`, `molecules/`, from plain values |
-| `notred` | Frontend | exists | The daemon and its CLI: cli, config, settings, logger, commands |
-| `notredctl` | Frontend | exists | The control client: cli, settings, logger |
-| `notred-tui` | Frontend | exists | The terminal notification manager: cli, config, settings, logger, screens (state, view model, view) and widgets |
+| Crate | Layer | Owns |
+| ----- | ----- | ---- |
+| `libnotred` | Domain and its IO | Notifications: the model, queue, timeouts, events, the D-Bus service, history, the IPC wire and its Unix-socket server |
+| `notred-app` | Use cases | The socket client notred and notredctl use, and the `notredctl` bridge notred-tui talks through (notredctl stays the only supported connector) |
+| `notred-tui-ui` | Design system | The terminal's look: `tokens/` (the styles by role), `atoms/`, `molecules/`, from plain values |
+| `notred` | Frontend | The daemon and its CLI: cli, config, settings, logger, commands |
+| `notredctl` | Frontend | The control client: cli, settings, logger |
+| `notred-tui` | Frontend | The terminal notification manager: cli, config, settings, logger, screens (state, view model, view) and widgets |
 
 What each may depend on, and who owns what: [CRATES.md](CRATES.md). The crates sit at the
 repository root, not in `crates/` (§2).
-
-### Migration pending
-
-The code predates these rules; the refactor that brings it here comes next (the user,
-2026-12-05). Until it lands, this is what differs. Nothing here excuses new code from a rule:
-new code follows the rules, and a change that touches an item below moves it toward them.
-
-- **New crates** to create: none; `notred-app` and `notred-tui-ui` exist.
-- **Manifests against [CRATES.md](CRATES.md)**: none break it.
-- **Tooling** from the template: `scripts/gates.sh` (with the `crates` gate, `scripts/check_crates.py`), `stress.sh`, `coverage.sh` and `measure.py`. Until then, the commands in AGENTS.md.
 
 ---
 

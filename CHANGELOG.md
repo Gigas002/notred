@@ -6,6 +6,7 @@ All notable changes to this project are documented in this file.
 
 ### Changed
 
+- The template's scripts (`scripts/gates.sh` with the `crates` gate, `stress.sh`, `coverage.sh`, `measure.py`); CI checks the crate rules; release builds are stripped.
 - notred-tui's internals: one screen as state, view model and view; its loop takes its ports, so it is tested with fakes. Nothing it draws or runs changes.
 - New `notred-tui-ui` crate: notred-tui's look (styles by role, atoms, a titled panel, a list); notred-tui draws the same.
 - libnotred: the socket client moves to the new `notred-app` crate (`notred_app::client::Client`, was `libnotred::ipc::Client`), beside notred-tui's `notredctl` bridge; notred-tui reads its rows as libnotred's wire `HistoryRow`. Nothing the binaries do changes.

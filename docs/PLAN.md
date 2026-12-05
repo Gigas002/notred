@@ -70,7 +70,7 @@ Unchanged: [README.md](../README.md), [docs/IPC.md](IPC.md).
 - [x] 1.4 `notred-tui-ui`: tokens, atoms, molecules; notred-tui draws with them.
 - [x] 1.5 notred-tui: the loop with its ports, `screens/history` as state + view model +
       view, `widgets/`. Done when the notred-tui sessions are identical.
-- [ ] 1.6 The template's scripts and the `crates` gate in CI; AGENTS.md's commands; §0's
+- [x] 1.6 The template's scripts and the `crates` gate in CI; AGENTS.md's commands; §0's
       Migration pending emptied.
 
 ## Progress
@@ -96,3 +96,7 @@ Unchanged: [README.md](../README.md), [docs/IPC.md](IPC.md).
   `notredctl` bridge and the view, are identical to the ones before 1.3; so are the
   startup failures. Tests: 37, each layer on its own; 40 runs, 20 in parallel, without a
   failure. Before it, a0aa6c9 fixed quitting being cancelled by the subscription's end.
+- 1.6: the template's scripts; CI's `crates` job; release builds stripped. `stress.sh 20`:
+  10 binaries, 0 failures. The release notred-tui in a pseudo-terminal against a fake
+  `notredctl` (moving, an action, back, removing, activating, quitting) draws what the
+  binary from before 1.2 draws, makes the same calls, and exits 0.
