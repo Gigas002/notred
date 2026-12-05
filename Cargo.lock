@@ -690,6 +690,7 @@ dependencies = [
  "clap",
  "libnotred",
  "notred-app",
+ "notred-tui-ui",
  "ratatui",
  "serde",
  "tempfile",
@@ -697,6 +698,13 @@ dependencies = [
  "toml",
  "tracing",
  "tracing-subscriber",
+]
+
+[[package]]
+name = "notred-tui-ui"
+version = "0.2.0"
+dependencies = [
+ "ratatui",
 ]
 
 [[package]]

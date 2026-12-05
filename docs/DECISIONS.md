@@ -84,3 +84,10 @@ notred-tui fail on image-data icons (a945db9), and the wire type has every icon 
 notredctl prints. **Alternatives**: notred-tui on the socket client (drops the `notredctl`
 dependency and `--ctl`: a change for users); the rows kept as a copy with a free-form icon
 (two definitions of one row).
+
+### notred-tui-ui: roles, not a theme
+
+**Decision**: the design system's tokens are four roles (frame, hint, selected, heading) in
+the terminal's own colors; notred-tui has no theme setting, and gains none. **Why**: the
+look moves without changing (ARCHITECTURE.md §4.1); a theme would be a feature.
+**Alternatives**: a palette struct with configurable colors (nothing reads one).

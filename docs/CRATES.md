@@ -22,7 +22,7 @@ flowchart TD
         notred_tui[notred-tui]
     end
     subgraph l1 [Design system: no domain logic]
-        notred_tui_ui[notred-tui-ui: planned]
+        notred_tui_ui[notred-tui-ui]
     end
     subgraph l2 [Use cases]
         notred_app[notred-app]
@@ -73,7 +73,7 @@ flowchart TD
 | ----- | ----- | ---- | ----- |
 | `libnotred` | Domain and its IO | Notifications: the model, queue, timeouts, events, the D-Bus service, history, the IPC wire and its Unix-socket server | argument parsing, drawing |
 | `notred-app` | Use cases | The socket client notred and notredctl use, and the `notredctl` bridge notred-tui talks through (notredctl stays the only supported connector) | drawing, argument parsing |
-| `notred-tui-ui` (planned) | Design system | The terminal's look: `tokens/` (the theme), `atoms/`, `molecules/`, from plain values | domain types; it never depends on a workspace crate |
+| `notred-tui-ui` | Design system | The terminal's look: `tokens/` (the styles by role), `atoms/`, `molecules/`, from plain values | domain types; it never depends on a workspace crate |
 | `notred` | Frontend | The daemon and its CLI: cli, config, settings, logger, commands | the wire format's code |
 | `notredctl` | Frontend | The control client: cli, settings, logger | the wire format's code |
 | `notred-tui` | Frontend | The terminal notification manager: cli, config, settings, logger, screens (state, view model, view) and widgets | the IPC client's code |

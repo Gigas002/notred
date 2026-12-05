@@ -6,6 +6,7 @@ All notable changes to this project are documented in this file.
 
 ### Changed
 
+- New `notred-tui-ui` crate: notred-tui's look (styles by role, atoms, a titled panel, a list); notred-tui draws the same.
 - libnotred: the socket client moves to the new `notred-app` crate (`notred_app::client::Client`, was `libnotred::ipc::Client`), beside notred-tui's `notredctl` bridge; notred-tui reads its rows as libnotred's wire `HistoryRow`. Nothing the binaries do changes.
 - `rusqlite` 0.41 → 0.43 (bundled SQLite via `libsqlite3-sys` 0.40), for the `history` feature.
 - libnotred: `Notification` and `ActivateEvent` gain a public `resident` field, so struct literals of them must set it.

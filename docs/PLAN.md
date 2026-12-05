@@ -39,8 +39,8 @@ Unchanged: [README.md](../README.md), [docs/IPC.md](IPC.md).
 | libnotred | as today, without `ipc/client` | Notifications, the D-Bus service, history, the wire, the codec, the server |
 | notred-app | `client/` | The socket client: ping, list, dismiss, close all, activate, input, reload, pause, unpause, history, remove, subscribe |
 | notred-app | `ctl/` | The `notredctl` bridge: ping, history, remove, activate, the subscription's refreshes |
-| notred-tui-ui | `tokens/` | The styles by role |
-| notred-tui-ui | `atoms/`, `molecules/` | A truncated label, a hint line, a titled panel, a list with a marked row |
+| notred-tui-ui | `tokens/` | The styles by role (frame, hint, selected, heading) |
+| notred-tui-ui | `atoms/`, `molecules/` | A truncated label, the row marker, a hint line; a titled panel, a list with its selected row reversed |
 | notred, notredctl | as today | On `notred-app`'s client |
 | notred-tui | `ui/` | The loop over its ports; `input/`: the terminal's keys |
 | notred-tui | `screens/history/` | State (rows, selection, the view, status); `view_model/`; `view/` |
@@ -67,7 +67,7 @@ Unchanged: [README.md](../README.md), [docs/IPC.md](IPC.md).
 - [x] 1.3 `notred-app`: the socket client and the `notredctl` bridge; the binaries use
       them; notred-tui drops `model/` and `serde_json`. Done when the wire golden and the
       notred-tui sessions are identical.
-- [ ] 1.4 `notred-tui-ui`: tokens, atoms, molecules; notred-tui draws with them.
+- [x] 1.4 `notred-tui-ui`: tokens, atoms, molecules; notred-tui draws with them.
 - [ ] 1.5 notred-tui: the loop with its ports, `screens/history` as state + view model +
       view, `widgets/`. Done when the notred-tui sessions are identical.
 - [ ] 1.6 The template's scripts and the `crates` gate in CI; AGENTS.md's commands; §0's
@@ -87,3 +87,5 @@ Unchanged: [README.md](../README.md), [docs/IPC.md](IPC.md).
   no `notredctl`, an empty history, quitting) are identical, every frame and every
   `notredctl` call; so are its 3 startup failures (the order of its first `list-history`
   and the `subscribe` child varies, before as after).
+- 1.4: notred-tui's drawing uses the roles, atoms, the panel and the list; the 39 sessions
+  are identical, every frame and every `notredctl` call.

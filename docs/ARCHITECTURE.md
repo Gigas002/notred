@@ -12,7 +12,7 @@ onto this repository, and what doesn't follow them yet.
 | ----- | ----- | ------ | ---- |
 | `libnotred` | Domain and its IO | exists | Notifications: the model, queue, timeouts, events, the D-Bus service, history, the IPC wire and its Unix-socket server |
 | `notred-app` | Use cases | exists | The socket client notred and notredctl use, and the `notredctl` bridge notred-tui talks through (notredctl stays the only supported connector) |
-| `notred-tui-ui` | Design system | planned | The terminal's look: `tokens/` (the theme), `atoms/`, `molecules/`, from plain values |
+| `notred-tui-ui` | Design system | exists | The terminal's look: `tokens/` (the styles by role), `atoms/`, `molecules/`, from plain values |
 | `notred` | Frontend | exists | The daemon and its CLI: cli, config, settings, logger, commands |
 | `notredctl` | Frontend | exists | The control client: cli, settings, logger |
 | `notred-tui` | Frontend | exists | The terminal notification manager: cli, config, settings, logger, screens (state, view model, view) and widgets |
@@ -26,7 +26,7 @@ The code predates these rules; the refactor that brings it here comes next (the 
 2026-12-05). Until it lands, this is what differs. Nothing here excuses new code from a rule:
 new code follows the rules, and a change that touches an item below moves it toward them.
 
-- **New crates** to create: `notred-tui-ui`; `notred-app` exists.
+- **New crates** to create: none; `notred-app` and `notred-tui-ui` exist.
 - **Manifests against [CRATES.md](CRATES.md)**: none break it.
 - **UI** (§4.1): the look moves into the design system crate (tokens, atoms, molecules); each screen splits into state (`mod.rs`), `view_model/` and `view/`; widgets become `Props` + `props(...)` + `render`; the loop takes its clock and key source as ports; UI tests by layer (§7.8).
 - **Tooling** from the template: `scripts/gates.sh` (with the `crates` gate, `scripts/check_crates.py`), `stress.sh`, `coverage.sh` and `measure.py`. Until then, the commands in AGENTS.md.
