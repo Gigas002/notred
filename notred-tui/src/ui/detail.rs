@@ -3,6 +3,7 @@ use ratatui::layout::Rect;
 use ratatui::widgets::{Block, Borders, Paragraph};
 
 use crate::app::App;
+use crate::ui::util::urgency_label;
 
 pub fn draw(frame: &mut Frame, area: Rect, app: &App) {
     let text = app
@@ -11,7 +12,7 @@ pub fn draw(frame: &mut Frame, area: Rect, app: &App) {
             format!(
                 "#{id}  {urgency}  {app_id}\n{body}",
                 id = r.id,
-                urgency = r.urgency_label(),
+                urgency = urgency_label(r),
                 app_id = r.app_id,
                 body = r.body,
             )

@@ -1,4 +1,5 @@
-//! Spawn `notredctl` on `$PATH` — the only supported integration surface.
+//! The `notredctl` bridge: notred-tui runs `notredctl` (on `$PATH`, or the path it's given),
+//! the only supported connector, and reads its JSON.
 
 use std::io::{BufRead, BufReader};
 use std::path::PathBuf;
@@ -8,19 +9,24 @@ use std::thread::{self, JoinHandle};
 
 use serde::Deserialize;
 
-use crate::model::HistoryRow;
+use libnotred::wire::HistoryRow;
 
+/// Why a `notredctl` run failed.
 #[derive(Debug, thiserror::Error)]
 pub enum CtlError {
+    /// The program isn't there.
     #[error("notredctl not found on $PATH (install notredctl with history enabled)")]
     NotFound,
 
+    /// It failed (its stderr, or what a missing `list-history` means).
     #[error("notredctl failed: {0}")]
     Command(String),
 
+    /// Its output isn't the JSON asked for.
     #[error("json error: {0}")]
     Json(#[from] serde_json::Error),
 
+    /// It couldn't be run.
     #[error("io error: {0}")]
     Io(#[from] std::io::Error),
 }
@@ -34,12 +40,14 @@ pub enum SubscribeEvent {
     Disconnected(String),
 }
 
+/// A `notredctl` to run, and the socket to pass it.
 pub struct Ctl {
     program: PathBuf,
     socket: Option<PathBuf>,
 }
 
 impl Ctl {
+    /// `program`, passed `--socket socket` when given.
     pub fn new(program: impl Into<PathBuf>, socket: Option<PathBuf>) -> Self {
         Self {
             program: program.into(),
@@ -56,6 +64,11 @@ impl Ctl {
         cmd
     }
 
+    /// `notredctl ping`.
+    ///
+    /// # Errors
+    ///
+    /// [`CtlError`]: not there, not runnable, or failed.
     pub fn ping(&self) -> Result<(), CtlError> {
         let output = self.base().arg("ping").output().map_err(|e| {
             if e.kind() == std::io::ErrorKind::NotFound {
@@ -71,6 +84,12 @@ impl Ctl {
         }
     }
 
+    /// `notredctl list-history`: the history's rows.
+    ///
+    /// # Errors
+    ///
+    /// [`CtlError`]: not there, not runnable, failed (history off or not built says so),
+    /// or not JSON rows.
     pub fn list_history(&self) -> Result<Vec<HistoryRow>, CtlError> {
         let output = self.base().arg("list-history").output().map_err(|e| {
             if e.kind() == std::io::ErrorKind::NotFound {
@@ -92,6 +111,11 @@ impl Ctl {
         Ok(serde_json::from_str(stdout.trim())?)
     }
 
+    /// `notredctl remove ID`.
+    ///
+    /// # Errors
+    ///
+    /// [`CtlError`]: not there, not runnable, or failed.
     pub fn remove(&self, id: u32) -> Result<(), CtlError> {
         let output = self
             .base()
@@ -105,6 +129,11 @@ impl Ctl {
         }
     }
 
+    /// `notredctl activate ID [KEY]`.
+    ///
+    /// # Errors
+    ///
+    /// [`CtlError`]: not there, not runnable, or failed.
     pub fn activate(&self, id: u32, key: Option<&str>) -> Result<(), CtlError> {
         let mut cmd = self.base();
         cmd.arg("activate").arg(id.to_string());
@@ -120,6 +149,10 @@ impl Ctl {
     }
 
     /// Spawn `notredctl subscribe` and forward refresh events on `tx`.
+    ///
+    /// # Errors
+    ///
+    /// [`CtlError`] when it can't be started.
     pub fn spawn_subscribe(
         &self,
         tx: mpsc::Sender<SubscribeEvent>,

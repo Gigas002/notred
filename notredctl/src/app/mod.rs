@@ -11,7 +11,7 @@ pub async fn run(settings: Settings) -> Result<(), CtlError> {
         command,
     } = settings;
 
-    let mut client = libnotred::ipc::Client::connect(&socket_path)
+    let mut client = notred_app::client::Client::connect(&socket_path)
         .await
         .map_err(|_| CtlError::DaemonUnreachable(socket_path.display().to_string()))?;
 

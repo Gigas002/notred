@@ -13,7 +13,7 @@ use std::pin::Pin;
 use std::process::{Child, Command, Stdio};
 use std::time::{Duration, Instant};
 
-use libnotred::ipc::Client;
+use notred_app::client::Client;
 use zbus::Variant;
 use zbus::export::futures_core::Stream;
 

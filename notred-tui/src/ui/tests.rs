@@ -15,8 +15,8 @@ mod render {
     use ratatui::backend::TestBackend;
 
     use crate::app::{App, KeyOp};
-    use crate::ctl::Ctl;
-    use crate::model::{HistoryRow, HistoryState, Urgency};
+    use libnotred::wire::{HistoryRow, HistoryState, Urgency};
+    use notred_app::ctl::Ctl;
 
     fn row(id: u32, summary: &str, keys: &[&str]) -> HistoryRow {
         HistoryRow {

@@ -1,6 +1,6 @@
 use crate::app::{App, KeyOp, View, map_key};
-use crate::ctl::Ctl;
-use crate::model::{HistoryRow, HistoryState, Urgency};
+use libnotred::wire::{HistoryRow, HistoryState, Urgency};
+use notred_app::ctl::Ctl;
 use ratatui::crossterm::event::{KeyCode, KeyEvent, KeyEventKind, KeyModifiers};
 
 fn sample_row(id: u32, actions: bool) -> HistoryRow {
@@ -72,7 +72,7 @@ mod with_fake_ctl {
     use std::path::{Path, PathBuf};
 
     use crate::app::{App, KeyOp, View};
-    use crate::ctl::{Ctl, SubscribeEvent};
+    use notred_app::ctl::{Ctl, SubscribeEvent};
 
     const ROWS: &str = r#"[
       {"id": 2, "app_id": "chat", "summary": "two", "body": "", "urgency": "normal",

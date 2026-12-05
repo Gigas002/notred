@@ -70,3 +70,17 @@ holds the whole group until it's fixed in that pull request.
 place for the lints every crate follows; the gates treat warnings as errors. The one
 `unsafe` block, a test setting `XDG_RUNTIME_DIR`, went: notredctl's resolver takes the
 runtime directory as a value, and `main` reads the environment.
+
+### notred-app: the client and the notredctl bridge
+
+**Decision**: `notred-app` holds the socket client (from `libnotred::ipc::client`), used by
+`notred ping` and notredctl, and notred-tui's `notredctl` bridge (from
+`notred-tui/src/ctl`). notred-tui keeps running `notredctl` instead of opening the socket,
+and reads its rows as libnotred's wire `HistoryRow`; its own copy of the rows goes, and with
+it its `serde_json`. **Why**: README.md makes notredctl the only supported connector, and
+notred-tui its first user, so switching it to the socket would change what users install
+and configure (`--ctl`, `ctl` in `tui.toml`); the copy of the rows is what once made
+notred-tui fail on image-data icons (a945db9), and the wire type has every icon shape
+notredctl prints. **Alternatives**: notred-tui on the socket client (drops the `notredctl`
+dependency and `--ctl`: a change for users); the rows kept as a copy with a free-form icon
+(two definitions of one row).

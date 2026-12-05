@@ -5,7 +5,7 @@ use ratatui::text::{Line, Span};
 use ratatui::widgets::{Block, Borders, List, ListItem};
 
 use crate::app::App;
-use crate::ui::util::truncate;
+use crate::ui::util::{state_label, truncate};
 
 pub fn draw(frame: &mut Frame, area: Rect, app: &App) {
     let items: Vec<ListItem> = app
@@ -14,7 +14,7 @@ pub fn draw(frame: &mut Frame, area: Rect, app: &App) {
         .enumerate()
         .map(|(i, row)| {
             let marker = if i == app.selected { "▸" } else { " " };
-            let state = row.state_label();
+            let state = state_label(row);
             let line = format!(
                 "{marker} {:>4}  {:<16}  {:<8}  {}",
                 row.id,

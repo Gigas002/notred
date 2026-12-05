@@ -1,6 +1,5 @@
 //! Unix-socket NDJSON IPC (`docs/IPC.md`).
 
-pub mod client;
 /// One JSON line per message.
 pub mod codec;
 /// The IPC errors.
@@ -9,7 +8,6 @@ pub mod error;
 #[cfg(feature = "server")]
 pub mod server;
 
-pub use client::Client;
 pub use error::IpcError;
 #[cfg(feature = "server")]
 pub use server::Server;

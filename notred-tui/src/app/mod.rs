@@ -2,8 +2,8 @@
 
 mod run;
 
-use crate::ctl::{Ctl, CtlError, SubscribeEvent};
-use crate::model::HistoryRow;
+use libnotred::wire::HistoryRow;
+use notred_app::ctl::{Ctl, CtlError, SubscribeEvent};
 
 /// Navigation stack for the manager UI.
 #[derive(Debug, Clone, PartialEq, Eq)]

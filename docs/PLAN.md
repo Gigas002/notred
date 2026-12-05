@@ -64,7 +64,7 @@ Unchanged: [README.md](../README.md), [docs/IPC.md](IPC.md).
 
 - [x] 1.1 Dependencies updated, dependabot grouped (2c05491).
 - [x] 1.2 Workspace lints; public items documented; module folders; crate READMEs.
-- [ ] 1.3 `notred-app`: the socket client and the `notredctl` bridge; the binaries use
+- [x] 1.3 `notred-app`: the socket client and the `notredctl` bridge; the binaries use
       them; notred-tui drops `model/` and `serde_json`. Done when the wire golden and the
       notred-tui sessions are identical.
 - [ ] 1.4 `notred-tui-ui`: tokens, atoms, molecules; notred-tui draws with them.
@@ -79,3 +79,11 @@ Unchanged: [README.md](../README.md), [docs/IPC.md](IPC.md).
 - 1.2: lints in the workspace; libnotred's public items documented (192); notredctl's
   `error`, notred's `config/{events,overrides}` and its tests in `main.rs` moved to module
   folders and `tests.rs` (notred-tui's `ui/` and `app/run.rs` go in 1.5); crate READMEs.
+- 1.3: the wire golden (notredctl's 16 commands and `notred ping`, against a fake daemon
+  answering, refusing, writing garbage, closing, or answering the wrong type; an absent
+  daemon; no `XDG_RUNTIME_DIR`: every request line, stdout, stderr, exit code) is
+  identical. 39 notred-tui sessions (13 scripts at 3 sizes, against a fake `notredctl`:
+  navigation, actions, activation, removal, refreshes, failures, missing history, garbage,
+  no `notredctl`, an empty history, quitting) are identical, every frame and every
+  `notredctl` call; so are its 3 startup failures (the order of its first `list-history`
+  and the `subscribe` child varies, before as after).

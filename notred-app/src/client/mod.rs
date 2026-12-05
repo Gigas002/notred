@@ -1,13 +1,15 @@
-//! In-process IPC client for `notredctl` and the `notred ping` subcommand.
+//! The socket client notredctl and `notred ping` use: one connection, a request at a time,
+//! each answered before the next (or, after [`Client::subscribe`], lines until the daemon
+//! goes).
 
 use std::path::Path;
 
 use tokio::io::{AsyncBufReadExt, BufReader};
 use tokio::net::UnixStream;
 
-use crate::ipc::IpcError;
-use crate::ipc::codec;
-use crate::wire::{Cmd, OkPayload, Request, Response};
+use libnotred::IpcError;
+use libnotred::ipc::codec;
+use libnotred::wire::{Cmd, HistoryRow, MinimalNotification, OkPayload, Request, Response};
 
 /// A connection to the daemon: one request at a time, each answered before the next.
 pub struct Client {
@@ -49,7 +51,7 @@ impl Client {
     /// # Errors
     ///
     /// The daemon's refusal, a bad line or the socket ([`IpcError`]).
-    pub async fn list(&mut self) -> Result<Vec<crate::wire::MinimalNotification>, IpcError> {
+    pub async fn list(&mut self) -> Result<Vec<MinimalNotification>, IpcError> {
         codec::write_request(&mut self.write, &Request::new(Cmd::List)).await?;
         match codec::read_response(&mut self.reader).await? {
             Some(Response::Ok(ok)) => match ok.payload {
@@ -151,7 +153,7 @@ impl Client {
         active_only: Option<bool>,
         app_id: Option<String>,
         since: Option<i64>,
-    ) -> Result<Vec<crate::wire::HistoryRow>, IpcError> {
+    ) -> Result<Vec<HistoryRow>, IpcError> {
         codec::write_request(
             &mut self.write,
             &Request::new(Cmd::ListHistory {

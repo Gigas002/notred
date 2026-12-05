@@ -13,8 +13,8 @@ use ratatui::crossterm::terminal::{
 };
 
 use crate::app::{App, map_key};
-use crate::ctl::Ctl;
 use crate::settings::Settings;
+use notred_app::ctl::Ctl;
 
 pub fn run(settings: &Settings) -> io::Result<()> {
     let ctl = Ctl::new(settings.ctl.clone(), settings.socket.clone());
@@ -53,7 +53,7 @@ pub fn run(settings: &Settings) -> io::Result<()> {
 fn run_loop(
     terminal: &mut Terminal<CrosstermBackend<io::Stdout>>,
     app: &mut App,
-    subscribe_rx: mpsc::Receiver<crate::ctl::SubscribeEvent>,
+    subscribe_rx: mpsc::Receiver<notred_app::ctl::SubscribeEvent>,
 ) -> io::Result<()> {
     loop {
         terminal.draw(|f| crate::ui::draw(f, app))?;

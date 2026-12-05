@@ -3,9 +3,7 @@
 mod app;
 mod cli;
 mod config;
-mod ctl;
 mod logger;
-mod model;
 mod settings;
 mod ui;
 

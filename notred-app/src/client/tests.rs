@@ -2,7 +2,7 @@ use tokio::io::{AsyncBufReadExt, AsyncWriteExt, BufReader};
 use tokio::net::UnixListener;
 
 use super::Client;
-use crate::ipc::IpcError;
+use libnotred::IpcError;
 
 /// A one-connection server that answers each request line with `reply`.
 async fn scripted_server(reply: &'static str) -> (tempfile::TempDir, std::path::PathBuf) {
