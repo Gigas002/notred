@@ -14,6 +14,9 @@ pub enum CtlError {
     #[error("cannot reach notred daemon at {0}")]
     DaemonUnreachable(String),
 
+    #[error("cannot find notred's socket: XDG_RUNTIME_DIR is not set (pass --socket)")]
+    NoSocketPath,
+
     #[error("server error: {0}")]
     Server(String),
 }

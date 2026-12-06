@@ -19,7 +19,7 @@ pub struct Settings {
 ///
 /// # Errors
 ///
-/// [`CtlError::DaemonUnreachable`] when there is neither.
+/// [`CtlError::NoSocketPath`] when there is neither.
 pub fn resolve(
     socket: Option<PathBuf>,
     runtime_dir: Option<PathBuf>,
@@ -36,8 +36,7 @@ pub fn resolve(
 }
 
 fn default_socket_path(runtime_dir: Option<PathBuf>) -> Result<PathBuf, CtlError> {
-    let dir = runtime_dir
-        .ok_or_else(|| CtlError::DaemonUnreachable("XDG_RUNTIME_DIR not set".to_owned()))?;
+    let dir = runtime_dir.ok_or(CtlError::NoSocketPath)?;
     Ok(dir.join("notred.sock"))
 }
 

@@ -18,6 +18,8 @@ All notable changes to this project are documented in this file.
 
 ### Fixed
 
+- notredctl without `$XDG_RUNTIME_DIR` says "cannot find notred's socket: XDG_RUNTIME_DIR is
+  not set (pass --socket)"; it said "cannot reach notred daemon at XDG_RUNTIME_DIR not set".
 - **notred-tui quits on `q` even when the subscription ends at the same moment.** The end of `notredctl subscribe` replaced the pending quit, and the key did nothing.
 - **notred exits cleanly on SIGTERM and Ctrl+C**, removing its socket, instead of being killed and leaving the socket behind.
 - **Clicking a notification that has actions but no `default` action dismisses it.** Chat apps often offer only named actions such as "reply"; a click (`activate` without a key, or a `button_left`/`touch` input) failed with `unknown action key "default"` and the notification stayed. An explicit unknown key is still an error.
