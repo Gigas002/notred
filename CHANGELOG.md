@@ -18,6 +18,7 @@ All notable changes to this project are documented in this file.
 
 ### Fixed
 
+- notred logs to stderr; its log went to stdout, mixed with `ping`'s answer.
 - notredctl without `$XDG_RUNTIME_DIR` says "cannot find notred's socket: XDG_RUNTIME_DIR is
   not set (pass --socket)"; it said "cannot reach notred daemon at XDG_RUNTIME_DIR not set".
 - **notred-tui quits on `q` even when the subscription ends at the same moment.** The end of `notredctl subscribe` replaced the pending quit, and the key did nothing.
