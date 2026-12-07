@@ -18,8 +18,9 @@ fn resolve_honors_socket_override() {
 #[test]
 fn no_socket_and_no_runtime_dir_is_unreachable() {
     let err = resolve(None, None, Command::Ping).unwrap_err();
+    // It read "cannot reach notred daemon at XDG_RUNTIME_DIR not set": not a place.
     assert_eq!(
         err.to_string(),
-        crate::error::CtlError::DaemonUnreachable("XDG_RUNTIME_DIR not set".into()).to_string()
+        "cannot find notred's socket: XDG_RUNTIME_DIR is not set (pass --socket)"
     );
 }

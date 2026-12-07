@@ -121,3 +121,16 @@ private bus (`dbus-daemon --session --print-address`), point
 `DBUS_SESSION_BUS_ADDRESS`, `XDG_RUNTIME_DIR` (a short path: socket paths are
 limited to 108 bytes) and `XDG_CONFIG_HOME` at private values, then run
 `notred` and send with `notify-send`.
+
+## 9. Audit pass after the architecture refactor (2026-12-07)
+
+Covers what the refactor wrote or moved (notred-app, notred-tui-ui, the TUI's screens) and
+what it noted for the audit. Gates green at the three feature levels (206, 206 and 222
+tests); `scripts/stress.sh 20`: 20 × 10 binaries, 0 failures; coverage 82.28 % of lines.
+
+| Finding | Severity | Status |
+| ------- | -------- | ------ |
+| notred logged to stdout, where `ping` prints its answer. It logs to stderr, as notredctl does. | low | Fixed (ec470ea) |
+| notredctl without `$XDG_RUNTIME_DIR` said "cannot reach notred daemon at XDG_RUNTIME_DIR not set". It says the socket can't be found, and how to name one. | low | Fixed (9e11091) |
+| CI's deny workflow checked licenses only; the gates check everything. | low | Fixed (767ef36) |
+| The `/tmp` socket fallback (§4) was looked at again: another user can still only block it, since notredctl refuses that case. | — | Accepted, as in §4 |
