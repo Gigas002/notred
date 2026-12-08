@@ -547,7 +547,7 @@ checksum = "b6d2cec3eae94f9f509c767b45932f1ada8350c4bdb85af2fcab4a3c14807981"
 
 [[package]]
 name = "libnotred"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "base64-ng",
  "rusqlite",
@@ -654,7 +654,7 @@ dependencies = [
 
 [[package]]
 name = "notred"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "clap",
  "libnotred",
@@ -673,7 +673,7 @@ dependencies = [
 
 [[package]]
 name = "notred-app"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "libnotred",
  "serde",
@@ -685,7 +685,7 @@ dependencies = [
 
 [[package]]
 name = "notred-tui"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "clap",
  "libnotred",
@@ -702,14 +702,14 @@ dependencies = [
 
 [[package]]
 name = "notred-tui-ui"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "ratatui",
 ]
 
 [[package]]
 name = "notredctl"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "clap",
  "libnotred",
