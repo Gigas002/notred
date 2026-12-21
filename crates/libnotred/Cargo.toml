@@ -6,7 +6,7 @@ license.workspace = true
 repository.workspace = true
 description = "notred daemon library: notification IPC wire + Unix socket server."
 keywords.workspace = true
-readme = "../README.md"
+readme = "../../README.md"
 
 [features]
 default = ["ipc"]

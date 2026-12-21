@@ -4,7 +4,7 @@ The daemon: it reads `notred.toml` and its override fragments, starts libnotred'
 (`notred run`), and checks a running one (`notred ping`).
 
 May depend on: `libnotred`, `notred-app`; restricted libraries: `clap`, `serde_json`,
-`toml`, `tracing-subscriber` ([docs/CRATES.md](../docs/CRATES.md)).
+`toml`, `tracing-subscriber` ([docs/CRATES.md](../../docs/CRATES.md)).
 
 | Module | What |
 | ------ | ---- |

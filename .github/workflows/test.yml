@@ -6,7 +6,7 @@ on:
 
 env:
   CARGO_TERM_COLOR: always
-  # notred/tests/live.rs: fail instead of skipping when dbus-daemon is missing
+  # crates/notred/tests/live.rs: fail instead of skipping when dbus-daemon is missing
   NOTRED_LIVE_TESTS: "1"
 
 permissions:

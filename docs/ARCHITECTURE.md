@@ -17,8 +17,8 @@ onto this repository.
 | `notredctl` | Frontend | The control client: cli, settings, logger |
 | `notred-tui` | Frontend | The terminal notification manager: cli, config, settings, logger, screens (state, view model, view) and widgets |
 
-What each may depend on, and who owns what: [CRATES.md](CRATES.md). The crates sit at the
-repository root, not in `crates/` (§2).
+What each may depend on, and who owns what: [CRATES.md](CRATES.md). The crates sit in
+`crates/` (§2).
 
 ---
 
@@ -142,11 +142,11 @@ crates/
     src/                #   ui/ (the loop, input), screens/, widgets/
 ```
 
-Names are the project's: an existing `lib<name>` or `<name>-cli` keeps its name, as long as
-the layers stay apart. **This repository** keeps its crates at the root, not in `crates/`:
-§0 lists them. Shared dependency versions live in `[workspace.dependencies]`, the
-workspace's own crates included; crates use `name.workspace = true`. Every crate has
-`[lints] workspace = true`.
+Names are the project's: an existing `lib<name>` or `<name>-cli` keeps its name, as long
+as the layers stay apart. **This repository** keeps its crates in `crates/`, each in the
+folder of its name: §0 lists them. Shared dependency versions live in
+`[workspace.dependencies]`, the workspace's own crates included; crates use
+`name.workspace = true`. Every crate has `[lints] workspace = true`.
 
 ---
 
@@ -362,7 +362,7 @@ Tests must never touch the user's real files, services or network:
 - Network code is tested against a local mock server, never a live API.
 - Tests that need real hardware or services are `#[ignore]`, with the reason in the
   attribute and a manual checklist in the docs.
-- `notred/tests/live.rs` runs the real daemon on a private `dbus-daemon` session bus with its own runtime, config and cache directories, so it never touches the desktop's notification daemon. Without `dbus-daemon` those tests are skipped; `NOTRED_LIVE_TESTS=1` (set in CI) makes that a failure.
+- `crates/notred/tests/live.rs` runs the real daemon on a private `dbus-daemon` session bus with its own runtime, config and cache directories, so it never touches the desktop's notification daemon. Without `dbus-daemon` those tests are skipped; `NOTRED_LIVE_TESTS=1` (set in CI) makes that a failure.
 
 ### 7.4 Integration tests
 

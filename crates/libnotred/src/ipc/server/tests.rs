@@ -318,7 +318,7 @@ mod golden_tests {
     #[test]
     fn golden_fixtures_from_examples() {
         let root =
-            std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../examples/ipc-examples");
+            std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../examples/ipc-examples");
         for name in [
             "ping",
             "list",

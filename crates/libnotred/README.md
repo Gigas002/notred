@@ -5,14 +5,14 @@ event hooks, the history store, and the IPC wire with its line codec and socket 
 No command line, no drawing.
 
 May depend on: no workspace crate; restricted libraries: `rusqlite`, `serde_json`, `zbus`
-([docs/CRATES.md](../docs/CRATES.md)).
+([docs/CRATES.md](../../docs/CRATES.md)).
 
 Features: `ipc` (default: the wire, the codec), `server` (the daemon's side:
 D-Bus, the queue, the server), `history` (the SQLite store).
 
 | Module | What |
 | ------ | ---- |
-| `wire` | The IPC messages ([docs/IPC.md](../docs/IPC.md)) |
+| `wire` | The IPC messages ([docs/IPC.md](../../docs/IPC.md)) |
 | `ipc` | The codec, the errors, the socket server |
 | `host` | `NotredHost`: the bus, the queue, the server; `state`: what they share |
 | `dbus` | The `org.freedesktop.Notifications` interface |

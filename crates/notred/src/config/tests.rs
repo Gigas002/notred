@@ -115,7 +115,7 @@ fn unknown_keys_are_collected_with_their_path() {
 
 #[test]
 fn the_example_config_has_no_unknown_keys() {
-    let path = concat!(env!("CARGO_MANIFEST_DIR"), "/../examples/config.toml");
+    let path = concat!(env!("CARGO_MANIFEST_DIR"), "/../../examples/config.toml");
     let cfg = FileConfig::load(Some(std::path::Path::new(path))).unwrap();
     assert!(cfg.unknown_keys.is_empty(), "{:?}", cfg.unknown_keys);
 }

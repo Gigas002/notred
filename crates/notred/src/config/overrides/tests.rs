@@ -4,7 +4,7 @@ use super::load_events_policy;
 use crate::config::FileConfig;
 
 fn examples_dir() -> &'static Path {
-    Path::new(concat!(env!("CARGO_MANIFEST_DIR"), "/../examples"))
+    Path::new(concat!(env!("CARGO_MANIFEST_DIR"), "/../../examples"))
 }
 
 #[test]
