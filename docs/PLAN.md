@@ -47,7 +47,7 @@ Unchanged: [README.md](../README.md), [docs/IPC.md](IPC.md).
 | notred-tui | `widgets/` | The header, the list, the actions, the detail, the footer |
 | notred-tui | `app/` | Terminal setup and restore, the subscription, the bridge as the `History` port |
 
-**Crate rules**: [CRATES.md](CRATES.md) as agreed; no change.
+**Crate rules**: [CRATES.md](../crates/README.md) as agreed; no change.
 
 **Screens**: one, the history: the list, or a notification's actions (`Esc` back).
 

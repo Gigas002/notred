@@ -5,7 +5,7 @@ What notred's frontends share: the socket client notred (`ping`) and notredctl u
 (README.md), so notred-tui runs it rather than opening the socket.
 
 May depend on: `notred-core`; restricted libraries: `serde_json`
-([docs/CRATES.md](../../docs/CRATES.md)).
+([crates/README.md](../README.md)).
 
 | Module | What |
 | ------ | ---- |

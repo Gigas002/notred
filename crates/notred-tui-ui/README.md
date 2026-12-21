@@ -4,7 +4,7 @@ notred-tui's look, from plain values: the styles by role, a few atoms, a titled 
 list. It knows nothing of notifications.
 
 May depend on: no workspace crate; restricted libraries: `ratatui`
-([docs/CRATES.md](../../docs/CRATES.md)).
+([crates/README.md](../README.md)).
 
 | Module | What |
 | ------ | ---- |

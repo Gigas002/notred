@@ -4,7 +4,7 @@ The control client, and the only supported way to talk to notred: one command pe
 over the socket, JSON or a short line on stdout.
 
 May depend on: `notred-core`, `notred-app`; restricted libraries: `clap`, `serde_json`,
-`tracing-subscriber` ([docs/CRATES.md](../../docs/CRATES.md)).
+`tracing-subscriber` ([crates/README.md](../README.md)).
 
 | Module | What |
 | ------ | ---- |
