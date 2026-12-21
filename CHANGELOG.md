@@ -10,6 +10,9 @@ All notable changes to this project are documented in this file.
 - **Breaking**: `libnotred` is now `notred-core` (Rust path `notred_core`);
   depend on `notred-core` instead.
 - Tags no longer publish to crates.io for now: a release is on GitHub only.
+- **Breaking** (library): the history store (`history` feature) uses `turso` instead of
+  `rusqlite`, and its methods are async. Existing history files open unchanged; a
+  `history` build needs libclang.
 
 ## [0.2.0] - 2026-12-08
 
