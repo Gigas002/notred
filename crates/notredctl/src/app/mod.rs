@@ -29,8 +29,8 @@ pub async fn run(settings: Settings) -> Result<(), CtlError> {
             client
                 .subscribe(|line| {
                     let mut out = io::stdout().lock();
-                    writeln!(out, "{line}").map_err(libnotred::IpcError::from)?;
-                    out.flush().map_err(libnotred::IpcError::from)?;
+                    writeln!(out, "{line}").map_err(notred_core::IpcError::from)?;
+                    out.flush().map_err(notred_core::IpcError::from)?;
                     Ok(())
                 })
                 .await?;
@@ -87,9 +87,9 @@ pub async fn run(settings: Settings) -> Result<(), CtlError> {
     Ok(())
 }
 
-fn map_server_err(e: libnotred::IpcError) -> CtlError {
+fn map_server_err(e: notred_core::IpcError) -> CtlError {
     match e {
-        libnotred::IpcError::ServerError(msg) => CtlError::Server(msg),
+        notred_core::IpcError::ServerError(msg) => CtlError::Server(msg),
         other => CtlError::Ipc(other),
     }
 }

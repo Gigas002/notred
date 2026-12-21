@@ -187,3 +187,11 @@ Claude Code needs, and Claude Code's editing tools refuse to write through it).
 template; they were at the repository root. **Why**: the user asked for it: the root keeps
 the workspace, docs and scripts apart from the crates, and the layout matches the
 template's other projects. **Alternatives**: the crates at the root (the old layout).
+
+## 2026-12-21 `libnotred` is `notred-core`
+
+**Decision**: the domain crate is `notred-core` (folder `crates/notred-core`, Rust path
+`notred_core`), the template's name for it, instead of `libnotred`. **Why**: the user
+chose the template's names for this project. crates.io keeps `libnotred` at its last
+version; `notred-core` is a new name there. **Alternatives**: keep `libnotred` (no rename
+for dependents, but unlike the template).

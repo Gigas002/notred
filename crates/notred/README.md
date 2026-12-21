@@ -1,9 +1,9 @@
 # notred
 
-The daemon: it reads `notred.toml` and its override fragments, starts libnotred's host
+The daemon: it reads `notred.toml` and its override fragments, starts notred-core's host
 (`notred run`), and checks a running one (`notred ping`).
 
-May depend on: `libnotred`, `notred-app`; restricted libraries: `clap`, `serde_json`,
+May depend on: `notred-core`, `notred-app`; restricted libraries: `clap`, `serde_json`,
 `toml`, `tracing-subscriber` ([docs/CRATES.md](../../docs/CRATES.md)).
 
 | Module | What |

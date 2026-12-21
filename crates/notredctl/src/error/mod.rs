@@ -3,7 +3,7 @@ use thiserror::Error;
 #[derive(Debug, Error)]
 pub enum CtlError {
     #[error(transparent)]
-    Ipc(#[from] libnotred::IpcError),
+    Ipc(#[from] notred_core::IpcError),
 
     #[error(transparent)]
     Io(#[from] std::io::Error),

@@ -1,4 +1,4 @@
-use libnotred::host::{HostConfig, NotredHost};
+use notred_core::host::{HostConfig, NotredHost};
 
 use crate::error::NotredBinError;
 use crate::settings::{Settings, runtime_from_path};
@@ -14,7 +14,7 @@ pub async fn run(settings: &Settings) -> Result<(), NotredBinError> {
     let reload = settings.config_path.clone().map(|path| {
         let path = path.to_path_buf();
         std::sync::Arc::new(move || runtime_from_path(&path).map_err(|e| e.to_string()))
-            as std::sync::Arc<dyn Fn() -> Result<libnotred::RuntimeConfig, String> + Send + Sync>
+            as std::sync::Arc<dyn Fn() -> Result<notred_core::RuntimeConfig, String> + Send + Sync>
     });
 
     let host_config = HostConfig {

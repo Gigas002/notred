@@ -1,6 +1,6 @@
 //! What the history screen shows, built from its state: plain data, no drawing.
 
-use libnotred::wire::{HistoryRow, HistoryState, Urgency};
+use notred_core::wire::{HistoryRow, HistoryState, Urgency};
 use notred_tui_ui::atoms::{marker, truncate};
 
 use super::{HistoryScreen, View, keys_for_id};

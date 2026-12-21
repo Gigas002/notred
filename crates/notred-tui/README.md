@@ -2,9 +2,9 @@
 
 A terminal manager of notred's history: the notifications, their actions, removing them;
 it talks to notred only through `notredctl` (`notred-app`'s bridge); its rows are
-libnotred's wire `HistoryRow`.
+notred-core's wire `HistoryRow`.
 
-May depend on: `libnotred`, `notred-app`, `notred-tui-ui`; restricted libraries: `clap`,
+May depend on: `notred-core`, `notred-app`, `notred-tui-ui`; restricted libraries: `clap`,
 `ratatui`, `toml`, `tracing-subscriber` ([docs/CRATES.md](../../docs/CRATES.md)).
 
 | Module | What |

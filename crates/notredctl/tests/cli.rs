@@ -1,13 +1,13 @@
-//! `notredctl` end to end against an in-process libnotred IPC server (no D-Bus).
+//! `notredctl` end to end against an in-process notred-core IPC server (no D-Bus).
 
 use std::process::{Command, Output};
 use std::sync::Arc;
 
-use libnotred::host::state::{HostState, RuntimeConfig};
-use libnotred::ipc::Server;
-use libnotred::model::Notification;
-use libnotred::queue::Queue;
-use libnotred::wire::Urgency;
+use notred_core::host::state::{HostState, RuntimeConfig};
+use notred_core::ipc::Server;
+use notred_core::model::Notification;
+use notred_core::queue::Queue;
+use notred_core::wire::Urgency;
 
 struct Daemon {
     _dir: tempfile::TempDir,

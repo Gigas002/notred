@@ -7,9 +7,9 @@ use std::path::Path;
 use tokio::io::{AsyncBufReadExt, BufReader};
 use tokio::net::UnixStream;
 
-use libnotred::IpcError;
-use libnotred::ipc::codec;
-use libnotred::wire::{Cmd, HistoryRow, MinimalNotification, OkPayload, Request, Response};
+use notred_core::IpcError;
+use notred_core::ipc::codec;
+use notred_core::wire::{Cmd, HistoryRow, MinimalNotification, OkPayload, Request, Response};
 
 /// A connection to the daemon: one request at a time, each answered before the next.
 pub struct Client {

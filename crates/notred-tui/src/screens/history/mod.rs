@@ -19,8 +19,8 @@
 //! Keys that need notred (a refresh, a removal, an action) go through the [`History`] port
 //! they're given, in the order the key needs them.
 
-use libnotred::wire::HistoryRow;
 use notred_app::ctl::{CtlError, SubscribeEvent};
+use notred_core::wire::HistoryRow;
 
 use crate::ui::History;
 use crate::ui::input::{Key, KeyCode};

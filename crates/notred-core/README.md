@@ -1,4 +1,4 @@
-# libnotred
+# notred-core
 
 Notifications: the Freedesktop service on the session bus, the queue and its timeouts, the
 event hooks, the history store, and the IPC wire with its line codec and socket server.

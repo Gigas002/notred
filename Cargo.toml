@@ -1,5 +1,5 @@
 [workspace]
-members = ["crates/libnotred", "crates/notred-app", "crates/notred-tui-ui", "crates/notred", "crates/notredctl", "crates/notred-tui"]
+members = ["crates/notred-core", "crates/notred-app", "crates/notred-tui-ui", "crates/notred", "crates/notredctl", "crates/notred-tui"]
 resolver = "3"
 
 [workspace.package]

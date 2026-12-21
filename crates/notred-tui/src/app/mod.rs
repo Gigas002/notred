@@ -5,8 +5,8 @@
 use std::io;
 use std::sync::mpsc;
 
-use libnotred::wire::HistoryRow;
 use notred_app::ctl::{Ctl, CtlError};
+use notred_core::wire::HistoryRow;
 use ratatui::Terminal;
 use ratatui::backend::CrosstermBackend;
 use ratatui::crossterm::ExecutableCommand;

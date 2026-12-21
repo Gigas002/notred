@@ -9,7 +9,7 @@ use std::thread::{self, JoinHandle};
 
 use serde::Deserialize;
 
-use libnotred::wire::HistoryRow;
+use notred_core::wire::HistoryRow;
 
 /// Why a `notredctl` run failed.
 #[derive(Debug, thiserror::Error)]

@@ -26,15 +26,15 @@ flowchart TD
         notred_app[notred-app]
     end
     subgraph l3 [Domain and its IO]
-        libnotred[libnotred]
+        notred_core[notred-core]
     end
 
-    notred_app --> libnotred
-    notred --> libnotred
+    notred_app --> notred_core
+    notred --> notred_core
     notred --> notred_app
-    notredctl --> libnotred
+    notredctl --> notred_core
     notredctl --> notred_app
-    notred_tui --> libnotred
+    notred_tui --> notred_core
     notred_tui --> notred_app
     notred_tui --> notred_tui_ui
 ```
@@ -44,12 +44,12 @@ flowchart TD
 <!-- crates:begin -->
 | Crate | Depends on | Tests also use | Restricted dependencies |
 | ----- | ---------- | -------------- | ----------------------- |
-| `libnotred` |  |  | `rusqlite`, `serde_json`, `zbus` |
-| `notred-app` | `libnotred` |  | `serde_json` |
+| `notred-core` |  |  | `rusqlite`, `serde_json`, `zbus` |
+| `notred-app` | `notred-core` |  | `serde_json` |
 | `notred-tui-ui` |  |  | `ratatui` |
-| `notred` | `libnotred`, `notred-app` | `zbus` | `clap`, `serde_json`, `toml`, `tracing-subscriber` |
-| `notredctl` | `libnotred`, `notred-app` |  | `clap`, `serde_json`, `tracing-subscriber` |
-| `notred-tui` | `libnotred`, `notred-app`, `notred-tui-ui` |  | `clap`, `ratatui`, `toml`, `tracing-subscriber` |
+| `notred` | `notred-core`, `notred-app` | `zbus` | `clap`, `serde_json`, `toml`, `tracing-subscriber` |
+| `notredctl` | `notred-core`, `notred-app` |  | `clap`, `serde_json`, `tracing-subscriber` |
+| `notred-tui` | `notred-core`, `notred-app`, `notred-tui-ui` |  | `clap`, `ratatui`, `toml`, `tracing-subscriber` |
 <!-- crates:end -->
 
 - **Depends on**: the workspace crates a crate may use; **Tests also use**: the workspace
@@ -69,7 +69,7 @@ flowchart TD
 
 | Crate | Layer | Owns | Never |
 | ----- | ----- | ---- | ----- |
-| `libnotred` | Domain and its IO | Notifications: the model, queue, timeouts, events, the D-Bus service, history, the IPC wire and its Unix-socket server | argument parsing, drawing |
+| `notred-core` | Domain and its IO | Notifications: the model, queue, timeouts, events, the D-Bus service, history, the IPC wire and its Unix-socket server | argument parsing, drawing |
 | `notred-app` | Use cases | The socket client notred and notredctl use, and the `notredctl` bridge notred-tui talks through (notredctl stays the only supported connector) | drawing, argument parsing |
 | `notred-tui-ui` | Design system | The terminal's look: `tokens/` (the styles by role), `atoms/`, `molecules/`, from plain values | domain types; it never depends on a workspace crate |
 | `notred` | Frontend | The daemon and its CLI: cli, config, settings, logger, commands | the wire format's code |

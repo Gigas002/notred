@@ -1,8 +1,8 @@
 //! Fakes at the loop's ports and fixtures for the tests: a history in memory that records
 //! what it was asked, rows, and a screen's text.
 
-use libnotred::wire::{HistoryRow, HistoryState, Urgency};
 use notred_app::ctl::CtlError;
+use notred_core::wire::{HistoryRow, HistoryState, Urgency};
 use ratatui::Terminal;
 use ratatui::backend::TestBackend;
 

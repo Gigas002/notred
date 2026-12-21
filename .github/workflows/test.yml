@@ -36,9 +36,9 @@ jobs:
         run: cargo test --workspace --all-features --verbose
       - name: Run tests (--no-default-features)
         run: cargo test --workspace --no-default-features --verbose
-      - name: Generate coverage report (libnotred)
+      - name: Generate coverage report (notred-core)
         run: |
-          cargo llvm-cov --all-features -p libnotred --lcov --output-path lcov-libnotred.info
+          cargo llvm-cov --all-features -p notred-core --lcov --output-path lcov-notred-core.info
       - name: Generate coverage report (notred)
         run: |
           cargo llvm-cov --all-features -p notred --lcov --output-path lcov-notred.info
@@ -48,12 +48,12 @@ jobs:
       - name: Generate coverage report (notred-tui)
         run: |
           cargo llvm-cov --all-features -p notred-tui --lcov --output-path lcov-notred-tui.info
-      - name: Upload libnotred coverage to Codecov
+      - name: Upload notred-core coverage to Codecov
         uses: codecov/codecov-action@v7
         with:
-          files: ./lcov-libnotred.info
-          flags: libnotred
-          name: libnotred
+          files: ./lcov-notred-core.info
+          flags: notred-core
+          name: notred-core
           fail_ci_if_error: false
           verbose: true
         env:

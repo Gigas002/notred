@@ -1,4 +1,4 @@
-use libnotred::wire::{HistoryRow, HistoryState, Urgency};
+use notred_core::wire::{HistoryRow, HistoryState, Urgency};
 
 use super::SubscribeEvent;
 

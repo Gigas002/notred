@@ -3,10 +3,10 @@ use thiserror::Error;
 #[derive(Debug, Error)]
 pub enum NotredBinError {
     #[error(transparent)]
-    Ipc(#[from] libnotred::IpcError),
+    Ipc(#[from] notred_core::IpcError),
 
     #[error(transparent)]
-    Host(#[from] libnotred::host::HostError),
+    Host(#[from] notred_core::host::HostError),
 
     #[error(transparent)]
     Io(#[from] std::io::Error),

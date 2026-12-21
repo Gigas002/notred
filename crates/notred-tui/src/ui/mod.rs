@@ -7,8 +7,8 @@ use std::io;
 use std::sync::mpsc::{Receiver, RecvTimeoutError};
 use std::time::Duration;
 
-use libnotred::wire::HistoryRow;
 use notred_app::ctl::{CtlError, SubscribeEvent};
+use notred_core::wire::HistoryRow;
 use ratatui::Terminal;
 use ratatui::backend::Backend;
 

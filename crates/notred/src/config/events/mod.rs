@@ -1,6 +1,6 @@
-//! `[events]` table deserialization (maps into `libnotred::EventsHooks`).
+//! `[events]` table deserialization (maps into `notred_core::EventsHooks`).
 
-use libnotred::EventsHooks;
+use notred_core::EventsHooks;
 use serde::Deserialize;
 
 #[derive(Debug, Default, Clone, Deserialize, PartialEq, Eq)]

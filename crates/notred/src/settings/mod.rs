@@ -2,7 +2,7 @@
 
 use std::path::{Path, PathBuf};
 
-use libnotred::{EventsPolicy, RuntimeConfig};
+use notred_core::{EventsPolicy, RuntimeConfig};
 
 use crate::cli::Cli;
 use crate::config::{FileConfig, load_events_policy};

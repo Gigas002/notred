@@ -6,12 +6,12 @@ Session notification platform for Linux — a Freedesktop Notifications daemon w
 
 ## Components
 
-| Binary / crate   | Role                                                                                                         |
-| ---------------- | ------------------------------------------------------------------------------------------------------------ |
-| **`notred`**     | Daemon: FDN server + IPC server                                                                              |
-| **`notredctl`**  | **Only supported** external connector (CLI + JSON stdout)                                                    |
-| **`notred-tui`** | Optional full-screen manager (spawns `notredctl` only)                                                       |
-| **`libnotred`**  | Daemon library ([crates.io](https://crates.io/crates/libnotred) — for in-tree / daemon authors, not UI apps) |
+| Binary / crate    | Role                                                                                                                                    |
+| ----------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| **`notred`**      | Daemon: FDN server + IPC server                                                                                                         |
+| **`notredctl`**   | **Only supported** external connector (CLI + JSON stdout)                                                                               |
+| **`notred-tui`**  | Optional full-screen manager (spawns `notredctl` only)                                                                                  |
+| **`notred-core`** | Daemon library (for in-tree / daemon authors, not UI apps; on crates.io as [libnotred](https://crates.io/crates/libnotred) up to 0.2.0) |
 
 **Integrators:** use **`notredctl`**, not the Unix socket directly. Wire protocol details: [`docs/IPC.md`](docs/IPC.md).
 

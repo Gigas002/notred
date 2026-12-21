@@ -8,7 +8,7 @@ description = "What notred's frontends share: the socket client and the notredct
 keywords.workspace = true
 
 [dependencies]
-libnotred = { path = "../libnotred", default-features = false, features = ["ipc"] }
+notred-core = { path = "../notred-core", default-features = false, features = ["ipc"] }
 serde = { workspace = true, features = ["derive"] }
 serde_json = { workspace = true }
 thiserror = { workspace = true }

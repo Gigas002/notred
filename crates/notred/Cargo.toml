@@ -13,7 +13,7 @@ path = "src/main.rs"
 
 [dependencies]
 clap = { workspace = true }
-libnotred = { path = "../libnotred", default-features = false, features = ["server"] }
+notred-core = { path = "../notred-core", default-features = false, features = ["server"] }
 notred-app = { path = "../notred-app" }
 serde = { workspace = true, features = ["derive"] }
 serde_ignored = { workspace = true }
@@ -26,7 +26,7 @@ tracing-subscriber = { workspace = true }
 
 [features]
 default = []
-history = ["libnotred/history"]
+history = ["notred-core/history"]
 
 [dev-dependencies]
 # Live tests: a private session bus to send Notify on, and temp dirs.

@@ -12,7 +12,7 @@ name = "notred-tui"
 path = "src/main.rs"
 
 [dependencies]
-libnotred = { path = "../libnotred", default-features = false, features = ["ipc"] }
+notred-core = { path = "../notred-core", default-features = false, features = ["ipc"] }
 notred-app = { path = "../notred-app" }
 notred-tui-ui = { path = "../notred-tui-ui" }
 clap = { workspace = true }

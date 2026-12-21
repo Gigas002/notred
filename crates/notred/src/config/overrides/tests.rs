@@ -19,7 +19,9 @@ fn load_examples_override_tree() {
     let app = policy
         .overrides
         .iter()
-        .find(|ov| matches!(&ov.kind, libnotred::OverrideKind::App { name } if name == "some_app"))
+        .find(
+            |ov| matches!(&ov.kind, notred_core::OverrideKind::App { name } if name == "some_app"),
+        )
         .expect("some_app fragment");
     assert_eq!(app.nested.len(), 2);
 }
@@ -33,7 +35,7 @@ fn merge_per_app_button_left() {
     let policy =
         load_events_policy(&file.events, &file.paths.overrides, dir, &mut Vec::new()).unwrap();
 
-    let app_hooks = libnotred::EventsHooks {
+    let app_hooks = notred_core::EventsHooks {
         on_button_left: Some(vec!["echo".into(), "app".into()]),
         ..Default::default()
     };
@@ -42,20 +44,20 @@ fn merge_per_app_button_left() {
         .overrides
         .iter()
         .position(
-            |ov| matches!(&ov.kind, libnotred::OverrideKind::App { name } if name == "some_app"),
+            |ov| matches!(&ov.kind, notred_core::OverrideKind::App { name } if name == "some_app"),
         )
         .unwrap();
     // Inject hook for test (examples file has it commented out)
     let mut policy = policy;
     policy.overrides[app_idx].hooks = app_hooks;
 
-    let resolved = policy.resolve("some_app", libnotred::wire::Urgency::Normal);
+    let resolved = policy.resolve("some_app", notred_core::wire::Urgency::Normal);
     assert_eq!(
         resolved.on_button_left,
         Some(vec!["echo".into(), "app".into()])
     );
 
-    let other = policy.resolve("other_app", libnotred::wire::Urgency::Normal);
+    let other = policy.resolve("other_app", notred_core::wire::Urgency::Normal);
     assert_eq!(
         other.on_button_left,
         Some(vec!["echo".into(), "root".into()])

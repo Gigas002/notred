@@ -2,8 +2,8 @@
 
 use std::path::Path;
 
-use libnotred::wire::Urgency;
-use libnotred::{EventsPolicy, LoadedEventOverride, OverrideKind};
+use notred_core::wire::Urgency;
+use notred_core::{EventsPolicy, LoadedEventOverride, OverrideKind};
 use serde::Deserialize;
 
 use super::events::EventsConfig;

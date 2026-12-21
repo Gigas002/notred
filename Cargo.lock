@@ -546,21 +546,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "b6d2cec3eae94f9f509c767b45932f1ada8350c4bdb85af2fcab4a3c14807981"
 
 [[package]]
-name = "libnotred"
-version = "0.2.1"
-dependencies = [
- "base64-ng",
- "rusqlite",
- "serde",
- "serde_json",
- "tempfile",
- "thiserror",
- "tokio",
- "tracing",
- "zbus",
-]
-
-[[package]]
 name = "libsqlite3-sys"
 version = "0.41.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -658,8 +643,8 @@ name = "notred"
 version = "0.2.1"
 dependencies = [
  "clap",
- "libnotred",
  "notred-app",
+ "notred-core",
  "serde",
  "serde_ignored",
  "serde_json",
@@ -676,7 +661,7 @@ dependencies = [
 name = "notred-app"
 version = "0.2.1"
 dependencies = [
- "libnotred",
+ "notred-core",
  "serde",
  "serde_json",
  "tempfile",
@@ -685,12 +670,27 @@ dependencies = [
 ]
 
 [[package]]
+name = "notred-core"
+version = "0.2.1"
+dependencies = [
+ "base64-ng",
+ "rusqlite",
+ "serde",
+ "serde_json",
+ "tempfile",
+ "thiserror",
+ "tokio",
+ "tracing",
+ "zbus",
+]
+
+[[package]]
 name = "notred-tui"
 version = "0.2.1"
 dependencies = [
  "clap",
- "libnotred",
  "notred-app",
+ "notred-core",
  "notred-tui-ui",
  "ratatui",
  "serde",
@@ -713,8 +713,8 @@ name = "notredctl"
 version = "0.2.1"
 dependencies = [
  "clap",
- "libnotred",
  "notred-app",
+ "notred-core",
  "serde_json",
  "tempfile",
  "thiserror",

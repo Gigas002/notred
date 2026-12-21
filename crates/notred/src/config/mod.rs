@@ -3,7 +3,7 @@
 use std::path::{Path, PathBuf};
 
 #[cfg(feature = "history")]
-use libnotred::HistorySettings;
+use notred_core::HistorySettings;
 use serde::Deserialize;
 use serde::de::DeserializeOwned;
 
@@ -125,7 +125,7 @@ impl Default for HistoryConfig {
 }
 
 fn default_socket_path() -> PathBuf {
-    libnotred::ipc::default_socket_path()
+    notred_core::ipc::default_socket_path()
 }
 
 fn default_log_filter() -> String {
@@ -138,7 +138,7 @@ fn default_default_timeout_ms() -> u32 {
 
 #[cfg(feature = "history")]
 fn default_history_path() -> PathBuf {
-    libnotred::history::default_history_path()
+    notred_core::history::default_history_path()
 }
 
 #[cfg(feature = "history")]
