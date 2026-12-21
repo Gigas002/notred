@@ -4,11 +4,11 @@ Notifications: the Freedesktop service on the session bus, the queue and its tim
 event hooks, the history store, and the IPC wire with its line codec and socket server.
 No command line, no drawing.
 
-May depend on: no workspace crate; restricted libraries: `rusqlite`, `serde_json`, `zbus`
+May depend on: no workspace crate; restricted libraries: `serde_json`, `turso`, `zbus`
 ([crates/README.md](../README.md)).
 
 Features: `ipc` (default: the wire, the codec), `server` (the daemon's side:
-D-Bus, the queue, the server), `history` (the SQLite store).
+D-Bus, the queue, the server), `history` (the SQLite-format store, through turso).
 
 | Module | What |
 | ------ | ---- |
@@ -18,5 +18,5 @@ D-Bus, the queue, the server), `history` (the SQLite store).
 | `dbus` | The `org.freedesktop.Notifications` interface |
 | `model`, `queue`, `timeouts` | The active notifications, their order and expiry |
 | `events` | The `[events]` hooks and their overrides |
-| `history` | The SQLite history store |
+| `history` | The history store: an SQLite-format database through turso |
 | `spawn` | Running a hook |

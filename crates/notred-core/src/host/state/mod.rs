@@ -178,7 +178,7 @@ impl HostState {
                 && old.max_entries != new.max_entries
                 && let Some(store) = self.history.read().await.clone()
             {
-                let _ = store.enforce_cap(new.max_entries);
+                let _ = store.enforce_cap(new.max_entries).await;
             }
         }
         *self.config.write().await = cfg;
@@ -267,8 +267,8 @@ impl HostState {
             return;
         };
         let max = self.config.read().await.history.max_entries;
-        if store.upsert_active(notif).is_ok() {
-            let _ = store.enforce_cap(max);
+        if store.upsert_active(notif).await.is_ok() {
+            let _ = store.enforce_cap(max).await;
             self.emit_history_changed();
         }
     }
@@ -279,7 +279,7 @@ impl HostState {
         let Ok(store) = self.history_store().await else {
             return;
         };
-        if store.mark_closed(id).is_ok() {
+        if store.mark_closed(id).await.is_ok() {
             self.emit_history_changed();
         }
     }
@@ -295,7 +295,10 @@ impl HostState {
         filter: HistoryFilter,
     ) -> Result<Vec<HistoryRow>, HistoryError> {
         let store = self.history_store().await?;
-        store.list(&filter).map_err(|_| HistoryError::Disabled)
+        store
+            .list(&filter)
+            .await
+            .map_err(|_| HistoryError::Disabled)
     }
 
     /// Removes row `id` from the history.
@@ -307,7 +310,7 @@ impl HostState {
     #[cfg(feature = "history")]
     pub async fn remove_history(&self, id: u32) -> Result<(), HistoryError> {
         let store = self.history_store().await?;
-        if !store.remove(id).map_err(|_| HistoryError::Disabled)? {
+        if !store.remove(id).await.map_err(|_| HistoryError::Disabled)? {
             return Err(HistoryError::NotFound);
         }
         self.queue

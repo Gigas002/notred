@@ -53,7 +53,7 @@ mod host_history_tests {
         let mut runtime = RuntimeConfig::default();
         runtime.history.enabled = true;
         let state = HostState::new(runtime.clone(), Arc::clone(&queue));
-        let store = Arc::new(HistoryStore::open(&path, true).unwrap());
+        let store = Arc::new(HistoryStore::open(&path, true).await.unwrap());
         state.init_history(store, &runtime.history).await;
         state.record_notify(&sample(1)).await;
         let rows = state.list_history(HistoryFilter::default()).await.unwrap();

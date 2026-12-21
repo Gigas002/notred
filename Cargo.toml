@@ -20,7 +20,7 @@ tokio = { version = "1", features = ["rt-multi-thread", "macros", "io-util", "ne
 toml = "1"
 tracing = "0.1"
 tracing-subscriber = { version = "0.3", features = ["env-filter"] }
-rusqlite = { version = "0.44", features = ["bundled"] }
+turso = { version = "0.8", default-features = false }
 zbus = { version = "6", default-features = false, features = ["tokio", "service"] }
 ratatui = { version = "0.30", default-features = false, features = ["crossterm"] }
 

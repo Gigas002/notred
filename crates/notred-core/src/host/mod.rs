@@ -88,11 +88,13 @@ impl NotredHost {
 
         #[cfg(feature = "history")]
         if self.config.runtime.history.enabled {
-            match HistoryStore::open(&self.config.history_path, self.config.runtime.history.flush) {
+            match HistoryStore::open(&self.config.history_path, self.config.runtime.history.flush)
+                .await
+            {
                 Ok(store) => {
                     // Ids restart at 1 each run; a kept history must not get
                     // its rows overwritten by new notifications reusing them.
-                    match store.max_id() {
+                    match store.max_id().await {
                         Ok(max) => queue.allocate_ids_after(max).await,
                         Err(e) => tracing::warn!(%e, "can't read history ids"),
                     }
