@@ -101,3 +101,15 @@ so: handing the port in keeps every call and message in today's order, and the t
 pass a fake in memory (ARCHITECTURE.md §7.7). **Alternatives**: the screen returns a
 request for the loop to send, as tray-tui's does (worth it where the calls are async;
 here it would split each key in two).
+
+## 2026-12-21 Quick gate per commit, all gates before a push
+
+**Decision**: every commit passes `scripts/gates.sh quick` (formatting, clippy and tests at
+the default level); the full `scripts/gates.sh` runs once, before a push and before an
+agent reports a job done (AGENTS.md rule 1, ARCHITECTURE.md §11). **Why**: the full run
+builds clippy and the tests three times, too slow for small commits; the quick gate still
+keeps each commit building and passing its tests, so commits can be cherry-picked and
+bisected. **Alternatives**: the full gates on every commit (slow, and it pushes towards
+bigger commits); only `cargo check` and fmt per commit (a commit with a failing test can
+land). **Cost**: a failure at another feature level, in the docs or in `cargo deny` shows
+up at the end of a job instead of at the commit that caused it.
