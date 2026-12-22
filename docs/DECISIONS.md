@@ -211,3 +211,18 @@ moved from `docs/CRATES.md` to `crates/README.md`, where the template keeps them
 rules are what that README says, so one file holds them. **Alternatives**: keep
 `docs/CRATES.md` and add a short `crates/README.md` pointing to it (two files to keep in
 step).
+
+## 2026-12-22 turso for the history
+
+**Decision** (the user, through the QA selector): the history (`history` feature) is kept
+with `turso` (default features off) instead of `rusqlite`. The store is async now, on the
+daemon's tokio runtime, behind a tokio mutex; the schema and queries are unchanged, and
+the file stays in SQLite format: a history written by the rusqlite builds opens as before.
+The user chose to migrate even if old files could not be read; they can. **Why**: the
+user's choice of an SQLite engine in Rust rather than bundled C. **Alternatives**: keeping
+`rusqlite` (bundled C SQLite, a synchronous API called from async code). **Cost**: turso is
+still young; it builds `turso_sdk_kit` with `bindgen`, so a `history` build needs libclang
+(the default build, which the packages use, doesn't); `deny.toml` allows BSD-3-Clause and
+ISC for that tree (bindgen, sha1_smol, subtle, libloading); its write-ahead log sits beside
+the database as `history.db-wal`, created 0600 like the database.
+

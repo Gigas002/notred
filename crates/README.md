@@ -45,7 +45,7 @@ flowchart TD
 <!-- crates:begin -->
 | Crate | Depends on | Tests also use | Restricted dependencies |
 | ----- | ---------- | -------------- | ----------------------- |
-| `notred-core` |  |  | `rusqlite`, `serde_json`, `zbus` |
+| `notred-core` |  |  | `serde_json`, `turso`, `zbus` |
 | `notred-app` | `notred-core` |  | `serde_json` |
 | `notred-tui-ui` |  |  | `ratatui` |
 | `notred` | `notred-core`, `notred-app` | `zbus` | `clap`, `serde_json`, `toml`, `tracing-subscriber` |
@@ -61,7 +61,7 @@ flowchart TD
   crates that list it; every other library is free to use by the rules of ARCHITECTURE.md
   §10. The restricted libraries:
   <!-- restricted:begin -->
-  `clap`, `crossterm`, `dirs`, `ratatui`, `rusqlite`, `serde_json`, `toml`, `tracing-subscriber`, `zbus`
+  `clap`, `crossterm`, `dirs`, `ratatui`, `serde_json`, `toml`, `tracing-subscriber`, `turso`, `zbus`
   <!-- restricted:end -->
 - A table lists what is **allowed**, not what is used: an edge can be added here before
   its first use.

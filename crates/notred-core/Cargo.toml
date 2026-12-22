@@ -12,7 +12,7 @@ readme = "../../README.md"
 default = ["ipc"]
 ipc = ["dep:serde", "dep:serde_json", "dep:base64-ng"]
 server = ["ipc", "dep:zbus"]
-history = ["server", "dep:rusqlite"]
+history = ["server", "dep:turso"]
 
 [dependencies]
 base64-ng = { workspace = true, optional = true }
@@ -22,7 +22,7 @@ thiserror = { workspace = true }
 tracing = { workspace = true }
 tokio = { workspace = true }
 zbus = { workspace = true, optional = true }
-rusqlite = { workspace = true, optional = true }
+turso = { workspace = true, optional = true }
 
 [dev-dependencies]
 # Virtual time for timeout tests.
